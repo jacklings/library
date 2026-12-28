@@ -1,0 +1,41 @@
+{
+  "name": "@jacklings/orientation",
+  "description": "How a jackling finds its way: what it sees, in words or as a map, looking around or closely, and the clock.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.ts",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@jacklings/looks": "^0.2.1",
+    "@jacklings/stage": "^0.2.1"
+  },
+  "jacklings": {
+    "traits": [
+      {
+        "kind": "verb",
+        "name": "clock",
+        "about": "Look at your watch."
+      },
+      {
+        "kind": "verb",
+        "name": "look",
+        "about": "Look around, or closely at a place next to you."
+      },
+      {
+        "kind": "shape",
+        "name": "sign-post",
+        "about": "A board on a wooden post, to find the way by."
+      },
+      {
+        "kind": "sight",
+        "name": "map",
+        "about": "Sight drawn as a small map from above, with what a jackling faces drawn from the front and the rest in words; options: range, how far it sees, and located, whether places are told as map positions (off)."
+      },
+      {
+        "kind": "sight",
+        "name": "sight",
+        "about": "Sight in words: every place around a jackling with its height, top block and what is there, one place looked at closely, and what is new since it was told last; options: range, how far it sees, and located, whether places are told as map positions (off)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "@jacklings/body",
+  "description": "The body of a jackling: walking, jumping and sitting down, saying, whispering and shouting, and eating; others hear the steps and the words. Where one dies, its body lies for a while.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.ts",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@jacklings/stage": "^0.2.1"
+  },
+  "jacklings": {
+    "traits": [
+      {
+        "kind": "verb",
+        "name": "eat",
+        "about": "Eat something: what you hold, or what lies where you point."
+      },
+      {
+        "kind": "verb",
+        "name": "jump",
+        "about": "Jump in a direction. More strength gets you further and higher."
+      },
+      {
+        "kind": "verb",
+        "name": "say",
+        "about": "Say something out loud."
+      },
+      {
+        "kind": "verb",
+        "name": "shout",
+        "about": "Shout something: it carries 2 times as far as a voice."
+      },
+      {
+        "kind": "verb",
+        "name": "sit",
+        "about": "Sit down: on a seat, or on the ground where you stand. You stay seated until you walk away."
+      },
+      {
+        "kind": "verb",
+        "name": "walk",
+        "about": "Walk a path: steps and directions, one after the other, like \"3 east\" or \"2 north, 4 north-east\". You stop where something is in your way or the land ends. Tells what is in sight then."
+      },
+      {
+        "kind": "verb",
+        "name": "whisper",
+        "about": "Whisper something: only who is near hears it, at 40% of the distance a voice carries."
+      },
+      {
+        "kind": "thing",
+        "name": "corpse",
+        "about": "Where a jackling dies, its body lies for a while: who sees it, sees who lies there and how they died. It cannot be carried, and others walk over it."
+      }
+    ]
+  }
+}

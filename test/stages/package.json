@@ -1,0 +1,7 @@
+{
+  "name": "jacklings-library-test-stages",
+  "private": true,
+  "description": "Stages the tests play, not built with ours.",
+  "license": "UNLICENSED",
+  "type": "module"
+}

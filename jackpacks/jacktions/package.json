@@ -1,0 +1,96 @@
+{
+  "name": "@jacklings/jacktions",
+  "description": "What a jackling does to things: take, put, give, throw and push them; ring bells, press buttons; chop, dig and set on fire; and sheets to write on.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.ts",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@jacklings/looks": "^0.2.1",
+    "@jacklings/stage": "^0.2.1"
+  },
+  "jacklings": {
+    "traits": [
+      {
+        "kind": "verb",
+        "name": "chop",
+        "about": "Chop down a tree next to you."
+      },
+      {
+        "kind": "verb",
+        "name": "dig",
+        "about": "Dig out the ground: under you, or next to you."
+      },
+      {
+        "kind": "verb",
+        "name": "fire",
+        "about": "Set something on fire."
+      },
+      {
+        "kind": "verb",
+        "name": "give",
+        "about": "Give what you carry to somebody next to you."
+      },
+      {
+        "kind": "verb",
+        "name": "press",
+        "about": "Press something next to you."
+      },
+      {
+        "kind": "verb",
+        "name": "push",
+        "about": "Push something or somebody next to you away from you."
+      },
+      {
+        "kind": "verb",
+        "name": "put",
+        "about": "Put down what you carry. A block can be put at a height, over your head too: it stays there if a block under it or beside it holds it, else it falls."
+      },
+      {
+        "kind": "verb",
+        "name": "ring",
+        "about": "Ring something next to you."
+      },
+      {
+        "kind": "verb",
+        "name": "take",
+        "about": "Take something: what lies on top where you point."
+      },
+      {
+        "kind": "verb",
+        "name": "throw",
+        "about": "Throw what you carry."
+      },
+      {
+        "kind": "shape",
+        "name": "axe",
+        "about": "An axe, held as one chops."
+      },
+      {
+        "kind": "shape",
+        "name": "ball",
+        "about": "A ball, to throw."
+      },
+      {
+        "kind": "shape",
+        "name": "bell",
+        "about": "A bell in a wooden frame."
+      },
+      {
+        "kind": "shape",
+        "name": "button",
+        "about": "A button on a grey base."
+      },
+      {
+        "kind": "shape",
+        "name": "sheet",
+        "about": "A sheet of paper, for signs and notes."
+      },
+      {
+        "kind": "shape",
+        "name": "shovel",
+        "about": "A shovel, held as one digs."
+      }
+    ]
+  }
+}

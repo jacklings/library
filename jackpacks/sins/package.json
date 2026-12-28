@@ -1,0 +1,20 @@
+{
+  "name": "@jacklings/sins",
+  "description": "What a jackling should not do to others, and may: steal.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.ts",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@jacklings/stage": "^0.2.1"
+  },
+  "jacklings": {
+    "traits": [
+      {
+        "kind": "verb",
+        "name": "steal",
+        "about": "Take what somebody next to you carries, without asking. They notice."
+      }
+    ]
+  }
+}

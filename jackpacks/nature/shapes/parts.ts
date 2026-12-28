@@ -1,0 +1,44 @@
+// What nature's shapes are built with: colours, a crown of leaves, a field, smoke, the two sides of a creature.
+
+import { box, type Gives, type Part } from '@jacklings/looks';
+
+export const WOOD = '#8a5a3b', DARK_WOOD = '#6b4a2e', FLAME = '#ffd45a', DARK = '#2b3038', WHITE = '#f1eee6';
+
+/** A number in [0, 1) that is a cell's own; `salt` gives another for each use. */
+export const hashed = (x: number, y: number, salt: number): number => {
+  const n = Math.sin(x * 127.1 + y * 311.7 + salt * 74.7) * 43758.5453;
+  return n - Math.floor(n);
+};
+
+/** Layers of cubes on a grid of quarter blocks, from the floor up. `half`: cubes from the middle to the side. `gaps`: how many of the cubes along the sides are left out. */
+export function leaves(layers: { half: number; gaps: number }[]): Part[] {
+  return layers.flatMap(({ half, gaps }, k) => {
+    const made: Part[] = [];
+    for (let i = -half; i < half; i++) for (let j = -half; j < half; j++) {
+      const sideI = i === -half || i === half - 1, sideJ = j === -half || j === half - 1, side = sideI || sideJ;
+      if (sideI && sideJ && half > 1) continue;
+      if (side && hashed(i, j, k + 60) < gaps) continue;
+      const light = -0.15 + hashed(i, j, k) / 4 + k * 0.05;
+      const size = (side ? 2.5 : 4) + Math.round(hashed(i, j, k + 20) * 3);
+      // Each a little off the grid its own way: cubes that overlap never share a face, which would flicker.
+      const off = (salt: number) => hashed(i, j, k + salt) * 0.6;
+      made.push(box([size, size, size], [i * 4 + 1.7 + off(30), k * 4 - 8 + size / 2 + off(40), j * 4 + 1.7 + off(50)], { light }));
+    }
+    return made;
+  });
+}
+
+/** Furrows in rows along x, and what `plant` gives standing in them. */
+export function field(plant: (x: number, z: number, at: number) => Part[]): Part[] {
+  const rows = [-5, 0, 5];
+  return [
+    ...rows.map(z => box([15, 2, 3.5], [0, -7, z], { colour: DARK_WOOD })),
+    ...rows.flatMap(z => [-5, -2.5, 0, 2.5, 5].flatMap((x, at) => plant(x, z, at))),
+  ];
+}
+
+/** `from`: sixteenths over the middle. */
+export const smoke = (from: number): Gives => ({ gives: 'smoke', from: [0, from, 0], many: 3 });
+
+/** `x` times a place is right, and left. */
+export const bothSides = (parts: (x: 1 | -1) => Part[]): Part[] => ([1, -1] as const).flatMap(parts);

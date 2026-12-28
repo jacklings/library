@@ -1,0 +1,24 @@
+{
+  "name": "jacklings-library",
+  "private": true,
+  "description": "The stages, lenses and JackPacks of Jacklings.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "jacklings": {
+    "release": {
+      "author": "jacklings",
+      "brings": [
+        "orchard",
+        "behaviours",
+        "film"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node build.ts",
+    "release": "node release.ts",
+    "covers": "node covers/covers.ts",
+    "check": "node ../jacklings/node_modules/typescript/bin/tsc --noEmit && node ../jacklings/node_modules/typescript/bin/tsc --noEmit -p test",
+    "test": "node --test \"test/*.test.ts\""
+  }
+}

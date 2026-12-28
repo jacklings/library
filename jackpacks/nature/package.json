@@ -1,0 +1,206 @@
+{
+  "name": "@jacklings/nature",
+  "description": "The things of nature: land and water, trees that bear apples, dry out and burn, bushes with poison berries, and rabbits; and makers of an island's land.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.ts",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@jacklings/looks": "^0.2.1",
+    "@jacklings/stage": "^0.2.1"
+  },
+  "jacklings": {
+    "traits": [
+      {
+        "kind": "thing",
+        "name": "apple",
+        "about": "An apple: eaten, it gives strength and heals one who is sick; left lying on grass or soil, it grows into a young tree."
+      },
+      {
+        "kind": "thing",
+        "name": "berry",
+        "about": "A poison berry: eaten, it makes one sick until an apple heals it; it rots away a few minutes after it fell, even in a hand."
+      },
+      {
+        "kind": "thing",
+        "name": "bush",
+        "about": "A bush that drops poison berries; chopped down, nothing is left of it."
+      },
+      {
+        "kind": "thing",
+        "name": "drying",
+        "about": "A tree drying out, far from water: it drops no apples."
+      },
+      {
+        "kind": "thing",
+        "name": "flames",
+        "about": "A tree burning down: it may set the trees near it on fire; where it stood on grass, soil is left."
+      },
+      {
+        "kind": "thing",
+        "name": "grass",
+        "about": "Grass over soil: dug out, it comes out as soil."
+      },
+      {
+        "kind": "thing",
+        "name": "rabbit",
+        "about": "A rabbit: it goes for apples that lie near it and eats them; else it hops about."
+      },
+      {
+        "kind": "thing",
+        "name": "sand",
+        "about": "Sand, as along the sea: it can be dug out."
+      },
+      {
+        "kind": "thing",
+        "name": "sapling",
+        "about": "A young tree, grown from an apple: it grows into a tree where it has room."
+      },
+      {
+        "kind": "thing",
+        "name": "soil",
+        "about": "Soil: dug out, it is carried as a block; bare, it grows over with grass after a while."
+      },
+      {
+        "kind": "thing",
+        "name": "stone",
+        "about": "Stone: too hard to dig."
+      },
+      {
+        "kind": "thing",
+        "name": "tree",
+        "about": "A tree: its green crown on a trunk 2 high. It drops apples now and then; it can be chopped down to wood, and burns. With thirst, it needs water within 5 steps: further from it, it dries out, withers and dies; with water near again, it turns green."
+      },
+      {
+        "kind": "thing",
+        "name": "trunk",
+        "about": "The trunk of a tree, under its crown; bare, the tree is dead. It can be chopped down to wood, and burns."
+      },
+      {
+        "kind": "thing",
+        "name": "water",
+        "about": "Water: who gets into it drowns; it flows into what is dug out next to it, unless somebody stands in its way, and a block put into it sinks to its floor."
+      },
+      {
+        "kind": "thing",
+        "name": "withered",
+        "about": "A withered tree: next it dies, unless water is near."
+      },
+      {
+        "kind": "thing",
+        "name": "wood",
+        "about": "Wood, what is left of a tree chopped down: blocks to take away and build with."
+      },
+      {
+        "kind": "shape",
+        "name": "apple",
+        "about": "An apple, with its stalk and a leaf."
+      },
+      {
+        "kind": "shape",
+        "name": "berry",
+        "about": "A berry."
+      },
+      {
+        "kind": "shape",
+        "name": "bird",
+        "about": "A bird, flapping its wings; it flies up while the thing is `flying`."
+      },
+      {
+        "kind": "shape",
+        "name": "bush",
+        "about": "A low bush of leaves."
+      },
+      {
+        "kind": "shape",
+        "name": "cactus",
+        "about": "A cactus with two arms and a blossom."
+      },
+      {
+        "kind": "shape",
+        "name": "crop",
+        "about": "A field of green crop in rows."
+      },
+      {
+        "kind": "shape",
+        "name": "fish",
+        "about": "A fish that leaps out of the water now and then."
+      },
+      {
+        "kind": "shape",
+        "name": "flames",
+        "about": "Flames, with smoke rising."
+      },
+      {
+        "kind": "shape",
+        "name": "flowers",
+        "about": "A patch of flowers in four colours, with insects about them."
+      },
+      {
+        "kind": "shape",
+        "name": "fox",
+        "about": "A fox."
+      },
+      {
+        "kind": "shape",
+        "name": "log",
+        "about": "A log of wood, lying."
+      },
+      {
+        "kind": "shape",
+        "name": "mushrooms",
+        "about": "Three mushrooms of different sizes."
+      },
+      {
+        "kind": "shape",
+        "name": "rabbit",
+        "about": "A rabbit."
+      },
+      {
+        "kind": "shape",
+        "name": "ripe-crop",
+        "about": "A field of ripe crop in rows, its ears full."
+      },
+      {
+        "kind": "shape",
+        "name": "rock",
+        "about": "A big rock."
+      },
+      {
+        "kind": "shape",
+        "name": "sheep",
+        "about": "A sheep."
+      },
+      {
+        "kind": "shape",
+        "name": "sown",
+        "about": "A sown field: rows of furrows with seeds in them."
+      },
+      {
+        "kind": "shape",
+        "name": "sprout",
+        "about": "A young tree, a sprout with its first leaves."
+      },
+      {
+        "kind": "shape",
+        "name": "stone",
+        "about": "A stone that lies about."
+      },
+      {
+        "kind": "shape",
+        "name": "tall-grass",
+        "about": "Tall grass, blades of different heights."
+      },
+      {
+        "kind": "shape",
+        "name": "treetop",
+        "about": "The crown of a tree, of leaves."
+      },
+      {
+        "kind": "shape",
+        "name": "trunk",
+        "about": "The trunk of a tree."
+      }
+    ]
+  }
+}

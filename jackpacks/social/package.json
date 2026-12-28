@@ -1,0 +1,45 @@
+{
+  "name": "@jacklings/social",
+  "description": "Jacklings among each other: names they give and draw, votes that put one out, and a group interview at the end.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.ts",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@jacklings/stage": "^0.2.1"
+  },
+  "jacklings": {
+    "traits": [
+      {
+        "kind": "verb",
+        "name": "name",
+        "about": "Give something a name of your own: what you hold, someone or something you see, a place, or yourself. You can point at it by that name then."
+      },
+      {
+        "kind": "verb",
+        "name": "vote",
+        "about": "When a vote is open: vote for the one you want out, in secret until the votes are counted. Who does not vote is out, and the vote is void; else who has the most votes is out. After a tie, those not tied vote again, for one of the tied; after another, the tied are safe and one of the others is out by lot."
+      },
+      {
+        "kind": "effect",
+        "name": "announcement",
+        "about": "What the whole stage is told, shown to viewers."
+      },
+      {
+        "kind": "effect",
+        "name": "ballot",
+        "about": "Who voted for whom, shown to viewers as the votes are counted."
+      },
+      {
+        "kind": "phase",
+        "name": "epilogue",
+        "about": "At the end, the jacklings talk about what happened, until all are quiet or its time is up; options: verbs, what they talk with, most, opening, begins, everyone."
+      },
+      {
+        "kind": "phase",
+        "name": "interview",
+        "about": "An interviewer AI arrives afterwards, knowing only who is there, the place and how it ended, and asks the jacklings together until it understands what happened; options: host, the stage's ai setting it is, most, everyone."
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "@jacklings/camping",
+  "description": "A place to camp: a log and a hammock to sit on, and the shapes of a campfire, a tent and a lantern.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.ts",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@jacklings/looks": "^0.2.1",
+    "@jacklings/stage": "^0.2.1"
+  },
+  "jacklings": {
+    "traits": [
+      {
+        "kind": "thing",
+        "name": "hammock",
+        "about": "A hammock between two posts that one can sit in, wider than a block."
+      },
+      {
+        "kind": "thing",
+        "name": "log",
+        "about": "A log, lying, that one can sit on."
+      },
+      {
+        "kind": "shape",
+        "name": "campfire",
+        "about": "A fire in a ring of stones, smoking."
+      },
+      {
+        "kind": "shape",
+        "name": "hung-cloth",
+        "about": "A cloth hung by ropes between two posts."
+      },
+      {
+        "kind": "shape",
+        "name": "lantern",
+        "about": "A lantern that shines, hung from a post."
+      },
+      {
+        "kind": "shape",
+        "name": "lying-trunk",
+        "about": "A thick trunk, lying, a branch cut short."
+      },
+      {
+        "kind": "shape",
+        "name": "tent",
+        "about": "A tent of cloth, its entrance open, larger than a block."
+      }
+    ]
+  }
+}

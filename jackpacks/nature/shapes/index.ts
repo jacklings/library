@@ -1,0 +1,48 @@
+// The shapes nature's things wear, and those of what grows and lives that no thing of it wears yet.
+
+import { trait } from '@jacklings/stage';
+import { apple as appleShape } from './apple.ts';
+import { berry as berryShape } from './berry.ts';
+import { bird as birdShape } from './bird.ts';
+import { bush as bushShape } from './bush.ts';
+import { cactus as cactusShape } from './cactus.ts';
+import { crop as cropShape } from './crop.ts';
+import { fish as fishShape } from './fish.ts';
+import { flames as flamesShape } from './flames.ts';
+import { flowers as flowersShape } from './flowers.ts';
+import { fox as foxShape } from './fox.ts';
+import { log as logShape } from './log.ts';
+import { mushrooms as mushroomsShape } from './mushrooms.ts';
+import { rabbit as rabbitShape } from './rabbit.ts';
+import { ripeCrop as ripeCropShape } from './ripe-crop.ts';
+import { rock as rockShape } from './rock.ts';
+import { sheep as sheepShape } from './sheep.ts';
+import { sown as sownShape } from './sown.ts';
+import { sprout as sproutShape } from './sprout.ts';
+import { stone as stoneShape } from './stone.ts';
+import { tallGrass as tallGrassShape } from './tall-grass.ts';
+import { treetop as treetopShape } from './treetop.ts';
+import { trunk as trunkShape } from './trunk.ts';
+
+export const apple = trait.shape('apple', 'An apple, with its stalk and a leaf.', () => ({ shape: appleShape }));
+export const berry = trait.shape('berry', 'A berry.', () => ({ shape: berryShape }));
+export const bird = trait.shape('bird', 'A bird, flapping its wings; it flies up while the thing is `flying`.', () => ({ shape: birdShape }));
+export const bush = trait.shape('bush', 'A low bush of leaves.', () => ({ shape: bushShape }));
+export const cactus = trait.shape('cactus', 'A cactus with two arms and a blossom.', () => ({ shape: cactusShape }));
+export const crop = trait.shape('crop', 'A field of green crop in rows.', () => ({ shape: cropShape }));
+export const fish = trait.shape('fish', 'A fish that leaps out of the water now and then.', () => ({ shape: fishShape }));
+export const flames = trait.shape('flames', 'Flames, with smoke rising.', () => ({ shape: flamesShape }));
+export const flowers = trait.shape('flowers', 'A patch of flowers in four colours, with insects about them.', () => ({ shape: flowersShape }));
+export const fox = trait.shape('fox', 'A fox.', () => ({ shape: foxShape }));
+export const log = trait.shape('log', 'A log of wood, lying.', () => ({ shape: logShape }));
+export const mushrooms = trait.shape('mushrooms', 'Three mushrooms of different sizes.', () => ({ shape: mushroomsShape }));
+export const rabbit = trait.shape('rabbit', 'A rabbit.', () => ({ shape: rabbitShape }));
+export const ripeCrop = trait.shape('ripe-crop', 'A field of ripe crop in rows, its ears full.', () => ({ shape: ripeCropShape }));
+export const rock = trait.shape('rock', 'A big rock.', () => ({ shape: rockShape }));
+export const sheep = trait.shape('sheep', 'A sheep.', () => ({ shape: sheepShape }));
+export const sown = trait.shape('sown', 'A sown field: rows of furrows with seeds in them.', () => ({ shape: sownShape }));
+export const sprout = trait.shape('sprout', 'A young tree, a sprout with its first leaves.', () => ({ shape: sproutShape }));
+export const stone = trait.shape('stone', 'A stone that lies about.', () => ({ shape: stoneShape }));
+export const tallGrass = trait.shape('tall-grass', 'Tall grass, blades of different heights.', () => ({ shape: tallGrassShape }));
+export const treetop = trait.shape('treetop', 'The crown of a tree, of leaves.', () => ({ shape: treetopShape }));
+export const trunk = trait.shape('trunk', 'The trunk of a tree.', () => ({ shape: trunkShape }));

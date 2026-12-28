@@ -1,0 +1,51 @@
+{
+  "name": "@jacklings/home",
+  "description": "What a jackling has around a house: the shapes of a hammer, a key and a bucket, a door, a chest, a bed and a fence that joins its neighbours.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.ts",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@jacklings/looks": "^0.2.1",
+    "@jacklings/stage": "^0.2.1"
+  },
+  "jacklings": {
+    "traits": [
+      {
+        "kind": "shape",
+        "name": "bed",
+        "about": "A wooden bed with a white sheet, a pillow and a cover."
+      },
+      {
+        "kind": "shape",
+        "name": "bucket",
+        "about": "An iron bucket with a handle."
+      },
+      {
+        "kind": "shape",
+        "name": "chest",
+        "about": "A chest with a lid, iron bands and a golden lock."
+      },
+      {
+        "kind": "shape",
+        "name": "door",
+        "about": "A door of planks in its frame, with a golden knob."
+      },
+      {
+        "kind": "shape",
+        "name": "fence",
+        "about": "A fence post, with rails to each fence beside it."
+      },
+      {
+        "kind": "shape",
+        "name": "hammer",
+        "about": "A hammer, its iron head on a wooden handle."
+      },
+      {
+        "kind": "shape",
+        "name": "key",
+        "about": "A golden key."
+      }
+    ]
+  }
+}
