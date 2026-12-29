@@ -4,8 +4,6 @@ import { SIDES, WAYS, trait, type ActAnswer, type Cell, type Handle, type Place 
 import { footsteps } from './hearing.ts';
 
 const FAR = 30;
-/** How high and far a body jumps whose thing does not say. */
-const JUMP = 2;
 
 function legs(text: string): [steps: number, way: string][] | undefined {
   const words = text.toLowerCase().replace(/[()]/g, ' ').replace(/\b(north|south)[\s-]*(east|west)\b/g, '$1-$2')
@@ -71,8 +69,8 @@ export const jump = trait.verb('jump', 'Jump in a direction. More strength gets 
     strength: { type: 'number', min: 1, whole: true },
   },
   does(stage, me, { direction, strength }): ActAnswer {
-    const strongest = stage.thingOf(me)!.jump ?? JUMP;
-    if (strength > strongest) return { told: `Strength must be a whole number from 1 to ${strongest}.`, refused: true };
+    if (!me.jumps) return { told: 'You cannot jump.', refused: true };
+    if (strength > me.jumps) return { told: `Strength must be a whole number from 1 to ${me.jumps}.`, refused: true };
     const [dx, dy] = SIDES[direction as keyof typeof SIDES], own = me.at[2];
     stage.turn(me, [dx, dy]);
     let landing: Place | null = null, wall: Cell | null = null, blocked: Handle | null = null;

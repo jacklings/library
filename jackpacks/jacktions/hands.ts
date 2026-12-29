@@ -4,9 +4,6 @@
 import { BLOCK, ITEM, JACKLING, POSITION, isBody, trait, type ActAnswer, type Body, type Place, type Stage } from '@jacklings/stage';
 import { rested, roomFor } from './rest.ts';
 
-/** How many levels up and down from its feet a jackling puts a block. */
-const REACH = 2;
-
 const refuse = (told: string): ActAnswer => ({ told, refused: true });
 
 export const take = trait.verb('take', 'Take something: what lies on top where you point.', () => ({
@@ -44,7 +41,7 @@ function putDown(stage: Stage, me: Body, where: string, height: number | undefin
   if (mine && height === undefined && !roomFor(stage, me, [x, y, feet + 1])) return refuse('There is no room over your head to step up on it.');
   if (height !== undefined) {
     const taken = stage.bodyAt([x, y, from]);
-    if (Math.abs(from - feet) > REACH) return refuse(`A block ${from + 1} high is out of your reach: standing ${feet} high, you reach from ${feet - REACH + 1} to ${feet + REACH + 1}.`);
+    if (Math.abs(from - feet) > me.reaches) return refuse(`A block ${from + 1} high is out of your reach: standing ${feet} high, you reach from ${feet - me.reaches + 1} to ${feet + me.reaches + 1}.`);
     if (!stage.open([x, y, from])) return refuse(`There is ${stage.a(stage.block([x, y, from])!)} already, ${from + 1} high at ${stage.said(me, cell)}.`);
     if (taken) return refuse(taken === me ? 'You are there yourself.' : `${stage.who(me, taken)} stands there.`);
   }

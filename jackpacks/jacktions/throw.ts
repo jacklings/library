@@ -18,10 +18,12 @@ export const throwIt = trait.verb('throw', 'Throw what you carry.', () => ({
   args: {
     direction: { type: 'number', about: 'compass degrees: 0 is north, 90 is east' },
     angle: { type: 'number', about: 'degrees above the ground, 0 to 90', min: 0, max: 90 },
-    power: { type: 'number', about: '1 to 10', min: 1, max: 10 },
+    power: { type: 'number', about: '1 to {throws}', min: 1 },
   },
   does(stage, me, { direction, angle, power }): ActAnswer {
     const thing = me.hand;
+    if (!me.throws) return { told: 'You cannot throw.', refused: true };
+    if (power > me.throws) return { told: `Power must be a number from 1 to ${me.throws}.`, refused: true };
     if (!thing) return { told: 'You carry nothing.', refused: true };
     const isBlock = thing.what === BLOCK, threw = `You threw the ${stage.called(thing)}. `;
     const speed = power * SPEED, radians = (degrees: number) => (degrees * Math.PI) / 180;

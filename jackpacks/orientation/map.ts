@@ -2,7 +2,7 @@
 // the sign of its top block, its edges saying where each column and row is; beside it, what it faces,
 // drawn from the front; below them what the maps cannot say. The rest of it is as sight in words says it.
 
-import { BLOCK, CREATURE, SEES, cellOf, trait, type Body, type Cell, type Stage } from '@jacklings/stage';
+import { BLOCK, CREATURE, cellOf, trait, type Body, type Cell, type Stage } from '@jacklings/stage';
 import { forgets, grouped, lookedAt, news, notices, surroundings, type Seeing, type Seen } from './sight.ts';
 
 const same = (a: Cell, b: Cell) => a[0] === b[0] && a[1] === b[1];
@@ -109,12 +109,12 @@ const written = (stage: Stage, me: Body, located: boolean) => (seen: Seen): stri
   return [drawn(stage, me, seen.reach, located), ...(faced ? [faced] : []), ...(more.length ? [`More than the maps show: ${grouped(stage, me, more)}.`] : [])];
 };
 
-export const map = trait.sight('map', 'Sight drawn as a small map from above, with what a jackling faces drawn from the front and the rest in words; options: range, how far it sees, and located, whether places are told as map positions (off).', ({ range, located = false }: Seeing) => ({
-  range, located,
+export const map = trait.sight('map', 'Sight drawn as a small map from above, with what a jackling faces drawn from the front and the rest in words; options: located, whether places are told as map positions (off).', ({ located = false }: Seeing = {}) => ({
+  located,
   view(stage: Stage, me: Body, of?: Cell | 'new') {
     if (of !== undefined && of !== 'new') return lookedAt(stage, me, of);
     return surroundings(stage, me, of === undefined, written(stage, me, stage.option(located)));
   },
   news,
-  jackling: { look: { ring: SEES }, on: forgets },
+  jackling: { look: { ring: 'sees' }, on: forgets },
 }));

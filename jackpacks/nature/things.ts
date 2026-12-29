@@ -297,7 +297,7 @@ export const berry: Maker<ThingTrait, []> = trait.thing('berry', 'A poison berry
 }));
 
 export const rabbit: Maker<ThingTrait, []> = trait.thing('rabbit', 'A rabbit: it goes for apples that lie near it and eats them; else it hops about.', () => ({
-  what: CREATURE, called: 'rabbit', climb: 1, look: { shape: shapes.rabbit(), colour: '#d8d2c4' },
+  what: CREATURE, called: 'rabbit', abilities: { climbs: 1 }, look: { shape: shapes.rabbit(), colour: '#d8d2c4' },
   on: {
     appears: (stage, { thing: me }) => me.every(4, () => {
       const apple = stage.items(me.at).find(item => item.kind === 'apple');

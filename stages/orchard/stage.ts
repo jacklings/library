@@ -128,7 +128,8 @@ export default defineStage({
   ],
   ends: 'The game ends when its time is up, or before that when no jackling is left.',
   things: [water(), stone(), soil(), grass(), sand(), tree({ thirst: true }), bush(), rabbit(), corpse()],
-  sight: map({ range: 3, located: true }),
+  abilities: { climbs: 1 },
+  sight: map({ located: true }),
   tellsNames: true,
   highlights: [chop(), fire(), give(), steal(), name()],
   minutes: { usual: 15, least: 3 },
@@ -151,7 +152,6 @@ export default defineStage({
     },
   ],
   jackling: {
-    climb: 1,
     look: { bars: [{ fact: 'strength', most: STRENGTH.full, icon: 'zap' }] },
     on: {
       appears: (_stage, { thing }) => thing.set({ strength: STRENGTH.full }),

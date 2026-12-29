@@ -2,7 +2,7 @@
 // there and what it notices, a single place looked at closely, and what is new in sight since it was
 // told last. The map draws the same as a map.
 
-import { JACKLING, SEES, cellKey, cellOf, trait, type Body, type Cell, type Handle, type Option, type Stage } from '@jacklings/stage';
+import { JACKLING, cellKey, cellOf, trait, type Body, type Cell, type Handle, type Option, type Stage } from '@jacklings/stage';
 
 /** More places alike than are worth listing. */
 const MANY = 4;
@@ -83,7 +83,7 @@ export interface Seen {
 const sawLast = new WeakMap<Body, Seen>();
 
 export function around(stage: Stage, me: Body): Seen {
-  const reach = stage.range(me), cells = new Map<string, string>();
+  const reach = me.sees, cells = new Map<string, string>();
   for (const cell of stage.disc(reach, me.cell)) if (!same(cell, me.cell)) cells.set(cellKey(cell), described(stage, me, cell));
   const others = stage.bodies().filter(other => other !== me && stage.sees(me, other.cell));
   const beings = others.map(other => `${stage.who(me, other)} is at ${whereIs(stage, me, other)}${holding(stage, other)}.${
@@ -141,16 +141,16 @@ export const sinceLast = (stage: Stage, me: Body): string => `${stage.where(me)}
 /** Only a jackling that comes back sees anew: what it saw before it went is forgotten. */
 export const forgets = { appears: (_stage: Stage, { thing }: { thing: Body }) => void (thing.what === JACKLING && sawLast.delete(thing)) };
 
-/** `range`: how far it sees on level ground. `located`: places are told by where they are on the map. */
-export interface Seeing { range: Option<number>; located?: Option<boolean> }
+/** `located`: places are told by where they are on the map. */
+export interface Seeing { located?: Option<boolean> }
 
-export const sight = trait.sight('sight', 'Sight in words: every place around a jackling with its height, top block and what is there, one place looked at closely, and what is new since it was told last; options: range, how far it sees, and located, whether places are told as map positions (off).', ({ range, located = false }: Seeing) => ({
-  range, located,
+export const sight = trait.sight('sight', 'Sight in words: every place around a jackling with its height, top block and what is there, one place looked at closely, and what is new since it was told last; options: located, whether places are told as map positions (off).', ({ located = false }: Seeing = {}) => ({
+  located,
   view(stage, me, of) {
     if (of === 'new') return sinceLast(stage, me);
     if (of) return lookedAt(stage, me, of);
     return surroundings(stage, me, true, seen => [`Around you, as far as you see (${seen.reach} steps), each place with its height and top block: ${grouped(stage, me, [...seen.cells], true)}.`]);
   },
   news,
-  jackling: { look: { ring: SEES }, on: forgets },
+  jackling: { look: { ring: 'sees' }, on: forgets },
 }));

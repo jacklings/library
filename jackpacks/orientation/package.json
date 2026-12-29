@@ -29,12 +29,12 @@
       {
         "kind": "sight",
         "name": "map",
-        "about": "Sight drawn as a small map from above, with what a jackling faces drawn from the front and the rest in words; options: range, how far it sees, and located, whether places are told as map positions (off)."
+        "about": "Sight drawn as a small map from above, with what a jackling faces drawn from the front and the rest in words; options: located, whether places are told as map positions (off)."
       },
       {
         "kind": "sight",
         "name": "sight",
-        "about": "Sight in words: every place around a jackling with its height, top block and what is there, one place looked at closely, and what is new since it was told last; options: range, how far it sees, and located, whether places are told as map positions (off)."
+        "about": "Sight in words: every place around a jackling with its height, top block and what is there, one place looked at closely, and what is new since it was told last; options: located, whether places are told as map positions (off)."
       }
     ]
   }

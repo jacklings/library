@@ -3,22 +3,20 @@
 
 import { wayOf, type Body, type Cell, type Stage } from '@jacklings/stage';
 
-/** How far each loudness is heard, in times a normal voice; and how it is said. */
+/** How far each loudness is heard, in times as far as one hears; and how it is said. */
 export const LOUDNESS = {
   whisper: { far: 0.4, says: 'whispers' },
   normal: { far: 1, says: 'says' },
   shout: { far: 2, says: 'shouts' },
 } as const;
 export type Loudness = keyof typeof LOUDNESS;
-const EARSHOT = 5;
-/** How far steps are heard. */
-const STEPS = 10;
 
 /** Who hears it is told, as far as it hears it: from further than it hears words, something indistinct. */
 export function heard(stage: Stage, from: Body, text: string, loudness: Loudness): void {
-  const near = EARSHOT * LOUDNESS[loudness].far, says = LOUDNESS[loudness].says;
+  const { far: carries, says } = LOUDNESS[loudness];
   for (const body of stage.present()) {
-    if (body === from) continue;
+    const near = body.hears * carries;
+    if (body === from || !near) continue;
     const far = Math.hypot(body.cell[0] - from.cell[0], body.cell[1] - from.cell[1]) - Math.max(0, from.at[2] - body.at[2]);
     if (far > near * (loudness === 'whisper' ? 2 : 3)) continue;
     let got = text;
@@ -39,7 +37,7 @@ export function footsteps(stage: Stage, walker: Body, from: Cell): void {
     if (body === walker) continue;
     const dx = walker.cell[0] - body.cell[0], dy = walker.cell[1] - body.cell[1];
     const now = Math.hypot(dx, dy), before = Math.hypot(from[0] - body.cell[0], from[1] - body.cell[1]);
-    if (stage.sees(body, walker.cell) || now > STEPS) continue;
+    if (stage.sees(body, walker.cell) || now > body.hears) continue;
     stage.tell(body, `You hear steps to the ${wayOf(dx, dy)}, ${now < before ? 'coming closer' : now > before ? 'going away' : 'passing by'}.`, { about: 'steps' });
   }
 }
