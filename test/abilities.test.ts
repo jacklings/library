@@ -48,13 +48,18 @@ test('one hears words as far as it hears: in full 5 steps away, with words lost 
   assert.deepEqual(await heardFrom(1, 'say', ['plain', 'weak']), [], 'who hears 0 hears nothing');
 });
 
-test('one hears steps as far as it hears, of who walks out of its sight', async () => {
-  const steps = async (path: string, hears?: number) => {
-    const scene = await strip(['plain', 'plain'], hears === undefined ? {} : { hears });
-    await scene.act(1, 'walk', { path });
-    return told(scene, 2, /steps to the/).length;
+test('one hears steps once as somebody it does not see walks to where it hears them, and once as they go: none at the walks between, nor of whom it sees come or go', async () => {
+  const steps = async (hears: number) => {
+    const scene = await strip(['plain', 'plain'], { hears }), heard: string[] = [];
+    for (const path of ['10 east', '6 west', '1 west', '1 east', '7 east', '3 east', '8 west', '6 west', '12 east']) {
+      const before = told(scene, 2, /steps to the/).length;
+      await scene.act(1, 'walk', { path });
+      heard.push(told(scene, 2, /steps to the/).slice(before).map(text => /, (.*)\.$/.exec(text)![1]!).join());
+    }
+    return heard;
   };
-  assert.deepEqual([await steps('3 east'), await steps('4 east'), await steps('8 east'), await steps('8 east', 10)], [0, 1, 0, 1]);
+  assert.deepEqual(await steps(5), ['', 'coming closer', '', '', 'going away', '', '', '', '']);
+  assert.deepEqual(await steps(28), Array(9).fill(''), 'who hears the whole place hears nobody come or go');
 });
 
 test('one jumps as high and far as it jumps, and is told its own number', async () => {
@@ -90,4 +95,11 @@ test('one throws with the power it throws, and its tool says how much that is', 
   assert.match(await act(1, 'throw', { direction: 90, angle: 45, power: 11 }), /^Power must be a number from 1 to 10\./);
   assert.match(await act(2, 'throw', { direction: 90, angle: 45, power: 11 }), /^You carry nothing\./);
   assert.match(await act(3, 'throw', { direction: 90, angle: 45, power: 1 }), /^You cannot throw\./);
+});
+
+test('in the epilogue one does what its stage lets it, and is told why nothing else', async () => {
+  const { stop, act } = await strip(['plain']);
+  stop();
+  assert.match(await act(1, 'walk', { path: '1 east' }), /^You walked a step east\./);
+  assert.equal(await act(1, 'jump', { direction: 'east', strength: 1 }), 'It is over now. What you can do: look, walk, wait.');
 });

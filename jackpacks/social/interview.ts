@@ -44,7 +44,7 @@ export interface Interviewing { host: string; most?: number; everyone?: true }
 
 export const groupInterview = trait.phase('interview', 'An interviewer AI arrives afterwards, knowing only who is there, the place and how it ended, and asks the jacklings together until it understands what happened; options: host, the stage\'s ai setting it is, most, everyone.',
   ({ host, most = 300, everyone }: Interviewing) => ({ phase: {
-    most, verbs: [answer(), wait()], ...everyone && { everyone },
+    most, verbs: [answer(), wait()], notNow: 'It is over now, and you are asked about it.', ...everyone && { everyone },
     opening: (stage: Stage) => `${stage.hostName} has come to talk with all of you about what happened here. Answer with the tool answer: everyone here hears you, and you may answer each other too.`,
     host: { setting: host, knows: KNOWS, brief: briefOf, tools },
     quieted: (stage: Stage) => stage.tellHost(QUIET),

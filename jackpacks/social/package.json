@@ -33,7 +33,7 @@
       {
         "kind": "phase",
         "name": "epilogue",
-        "about": "At the end, the jacklings talk about what happened, until all are quiet or its time is up; options: verbs, what they talk with, most, opening, begins, everyone."
+        "about": "At the end, the jacklings talk about what happened, until all are quiet or its time is up; options: verbs, what they can do meanwhile, notNow, why nothing else, most, opening, begins, everyone."
       },
       {
         "kind": "phase",

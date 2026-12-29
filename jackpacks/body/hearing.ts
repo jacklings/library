@@ -30,14 +30,14 @@ export function heard(stage: Stage, from: Body, text: string, loudness: Loudness
   }
 }
 
-/** Who walks where others do not see it is heard, coming closer or going away. */
+/** Who walks, unseen, to where another hears it, or from there to where it does not, is heard: once as it comes and once as it goes, not at every walk between. */
 export function footsteps(stage: Stage, walker: Body, from: Cell): void {
   if (!walker.alive || (from[0] === walker.cell[0] && from[1] === walker.cell[1])) return;
   for (const body of stage.present()) {
     if (body === walker) continue;
     const dx = walker.cell[0] - body.cell[0], dy = walker.cell[1] - body.cell[1];
     const now = Math.hypot(dx, dy), before = Math.hypot(from[0] - body.cell[0], from[1] - body.cell[1]);
-    if (stage.sees(body, walker.cell) || now > body.hears) continue;
-    stage.tell(body, `You hear steps to the ${wayOf(dx, dy)}, ${now < before ? 'coming closer' : now > before ? 'going away' : 'passing by'}.`, { about: 'steps' });
+    if ((now <= body.hears) === (before <= body.hears) || stage.sees(body, walker.cell) || stage.sees(body, from)) continue;
+    stage.tell(body, `You hear steps to the ${wayOf(dx, dy)}, ${now < before ? 'coming closer' : 'going away'}.`);
   }
 }

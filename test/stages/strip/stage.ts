@@ -5,6 +5,7 @@ import { jump, say, shout, walk, whisper } from '@jacklings/body';
 import { put, take, throwIt } from '@jacklings/jacktions';
 import { stone } from '@jacklings/nature';
 import { look, sight } from '@jacklings/orientation';
+import { epilogue } from '@jacklings/social';
 
 const brick = trait.thing('brick', 'A brick.', () => ({ what: 'block', called: 'brick' }));
 
@@ -22,7 +23,7 @@ export default defineStage({
     giant: { title: 'Giant', least: 0, most: 4, abilities: { sees: 6, hears: 8, reaches: 4, jumps: 3, climbs: 1, throws: 20 } },
     weak: { title: 'Weak', least: 0, most: 4, abilities: { hears: 0, jumps: 0, throws: 0 } },
   },
-  phases: () => [{ kind: 'play', verbs: [look(), walk(), jump(), take(), put(), throwIt(), say(), whisper(), shout(), wait()] }],
+  phases: () => [{ kind: 'play', verbs: [look(), walk(), jump(), take(), put(), throwIt(), say(), whisper(), shout(), wait()] }, epilogue({ verbs: [look(), walk(), wait()] })],
   on: {
     appears(stage) {
       for (let x = -2; x <= 40; x++) for (let y = -1; y <= 1; y++) stage.place('stone', [x, y, -1]);
