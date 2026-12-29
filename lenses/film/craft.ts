@@ -12,8 +12,10 @@ The film is not the record with notes on it. It is a new telling, with its own o
   footage does not make the film, and that is right.
 - Make people care before things happen: who is this, what does it hope for. Then tension: let the viewer know
   what a jackling does not know yet, hold a decision before it falls, cut away before the answer comes.
-- Open with a hook: often the strongest moment, or a line that raises a question, and only then go back to how
-  it began. End on the picture or the line that stays with people.
+- Open in the way that fits this story: from its beginning; with the one it is about; with a question or a
+  picture that makes people curious; or with a late moment, and then back. Opening late and jumping back is the
+  exception, for a story whose ending is the reason to watch how it came about. End on the picture or the line
+  that stays with people.
 - Tell the story to its end. What happens after the turn belongs in the ending, shortly: what the turn changed,
   for whom, and what came of it. Do not stop at the turn itself: close with a few quick takes of what followed.
 - Tell the story to the viewer, who knows nothing: who these are, what they are after, where the story is now.
@@ -33,11 +35,11 @@ The film is not the record with notes on it. It is a new telling, with its own o
   replaced by a line of the script, quote that line instead. Narration does not report, sum up or reword what
   they say and think, and does not describe what the picture shows. No verdicts, no big words.
 - Words on screen have more voices than narration, as in an action film:
-  - A caption says where and when we are, big over the picture: for every jump in time or place ("Ten minutes
-    earlier", "An hour later", "Meanwhile, on the other side"). A cut back to the start after a hook needs one.
+  - A caption tells where and when we are, big over the picture, in this film's own words. Every jump in time or
+    place needs one, forward or back.
   - A sequence tells, part by part, what the picture cannot show and the viewer needs before it starts: the
-    world, the rule, the danger ("There is one rule." "Break it, and you are out." "Nobody has read it.").
-    Once or twice in a film, mostly near its beginning.
+    world, the rule, the danger, in short sentences that build on each other. Once or twice in a film, mostly
+    near its beginning.
   - A headline is louder than narration: a few words, large over the stage. Use it rarely, two or three times
     in a film, where something is decided: who is out, who won, what has just turned. Where the stage itself
     announces such a thing (THE GAME lines), a take that shows that line shows the announcement the same way:

@@ -131,7 +131,7 @@ carry it, for the moments it shows and the lines it quotes. Do not read the rest
 
 Then plan the film, before it is cut: its sequences in the order the film shows them (not the order they happened in,
 where another order tells it better). A sequence is a chapter of the film: 3 to 8 of them. For each: "chapter" (its
-name on its chapter card, a few words; empty for an opening that is a hook), "tells" (one sentence on that card that
+name on its chapter card, a few words; empty for an opening before the first chapter), "tells" (one sentence on that card that
 tells the viewer where the story is now: a promise or a question, not the outcome), "seconds" (how long it runs: they
 add up to the film's length), "idea" (for the editor who cuts it: what it has to do in the film, whose view it is told
 from, how it should feel, which one or two lines to quote, by their numbers) and "footage" (the stretches of lines you
