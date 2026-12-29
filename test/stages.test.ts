@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { before, test } from 'node:test';
 import { loaded, sandboxReady } from '../../jacklings/engine/src/index.ts';
-import { built } from '../../jacklings/pack/src/index.ts';
-import { BUILT_IN_PACK, usual, type TraitAbout } from '../../jacklings/host/src/index.ts';
+import { built, packedJackPack } from '../../jacklings/pack/src/index.ts';
+import { BUILT_IN_PACK, jackpackOf, usual, type TraitAbout } from '../../jacklings/host/src/index.ts';
 import { JACKPACKS, PARTS } from '../parts.ts';
 import { played } from '../../jacklings/engine/src/test.ts';
 
@@ -68,6 +68,14 @@ test('our JackPacks write no version, as the platform gives each its own at publ
     const { name, version, dependencies = {}, peerDependencies = {} } = JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8')) as { name: string; version?: string; dependencies?: Record<string, string>; peerDependencies?: Record<string, string> };
     assert.equal(version, undefined, name);
     for (const [other, range] of Object.entries({ ...dependencies, ...peerDependencies })) if (other.startsWith('@jacklings/')) assert.equal(range, `^${SDK}`, `${name}: ${other}`);
+  }
+});
+
+test('each of our JackPacks, packed, is read as whoever installs it reads it, with the traits it lists', async () => {
+  for (const folder of JACKPACKS) {
+    const { name, jacklings } = JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8')) as { name: string; jacklings: { traits: TraitAbout[] } };
+    const { file } = await packedJackPack(folder, 2), read = await jackpackOf(new Blob([new Uint8Array(file)]));
+    assert.deepEqual([read.name, read.version, read.traits], [name, 2, jacklings.traits]);
   }
 });
 
