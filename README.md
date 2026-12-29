@@ -87,7 +87,7 @@ With the [jacklings](https://github.com/jacklings/jacklings) repository checked 
 `../jacklings`; this folder itself has nothing to install):
 
 ```
-node ../jacklings/recorder/src/cli.ts garage                                # these stages and lenses in the Garage of the app that runs
+node ../jacklings/recorder/src/cli.ts studio                                # these stages and lenses in the Studio of the app that runs
 node ../jacklings/recorder/src/cli.ts record local/orchard --minutes 3     # a scene, with these stages and lenses lent while it runs
 ```
 
