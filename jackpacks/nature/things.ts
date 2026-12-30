@@ -3,9 +3,9 @@
 // `dig`, `fire`, `eat`. A jackling's `strength` fact, if it has one, is what an apple gives, and digging and
 // chopping cost. A berry makes the one who eats it `sick`, a fact an apple takes away: what being sick does, the stage says.
 
-import { BLOCK, ITEM, SIDES, cellKey, isBody, trait, type ActAnswer, type Body, type Cell, type Deed, type Handle, type Maker, type Option, type Place, type Stage, type ThingDefinition, type ThingTrait } from '@jacklings/stage';
+import { BLOCK, ITEM, SIDES, cellKey, isBody, trait, type ActAnswer, type Body, type Cell, type Deed, type Event, type Events, type Handle, type Happened, type Maker, type Place, type Stage, type ThingDefinition, type ThingTrait } from '@jacklings/stage';
+import { GROUND, WET, watered } from './ground.ts';
 import * as shapes from './shapes/index.ts';
-import { isWater } from './water.ts';
 
 /** Strength a jackling has at most, and an apple gives. */
 export const STRENGTH = { full: 20, apple: 6 };
@@ -22,13 +22,9 @@ const BURNS = 10;
 const CATCHES = 4;
 const SPARKS = 2;
 const CATCH = 0.6;
-/** Steps from water within which a tree has enough of it. */
-const WET = 5;
-/** Seconds, more or less, until a tree is one stage drier, or greener. */
-const DRIES = 100;
 const ROTS = 180;
 
-/** A tree's crown, from green to dry. Past the last the tree is dead: a bare trunk. */
+/** A tree's crown, from green to dry. Past the last the tree is dead: a bare trunk. `said`: as the tree gets there. */
 const CROWNS = [
   { kind: 'tree', colour: '#2f7d32', called: 'tree', sign: 'T', said: '' },
   { kind: 'drying', colour: '#a9a43c', called: 'drying tree', sign: 'D', said: 'is drying out' },
@@ -36,13 +32,14 @@ const CROWNS = [
 ] as const;
 const isCrown = (kind: string) => CROWNS.some(crown => crown.kind === kind);
 
-/** Where trees stand, as the stage's fact `trees`. */
+/** Where trees stand and live, as the stage's fact `trees`. */
 const trees = (stage: Stage): string[] => (stage.fact('trees') as string[] | undefined) ?? [];
-const planted = (stage: Stage, cell: Cell) => stage.set({ trees: [...new Set([...trees(stage), cellKey(cell)])] });
-const felled = (stage: Stage, cell: Cell) => stage.set({ trees: trees(stage).filter(key => key !== cellKey(cell)) });
 
 const same = (a: readonly number[], b: readonly number[]) => a.every((n, i) => n === b[i]);
 const cellOf = (at: Place): Cell => [at[0], at[1]];
+/** A tree is counted while it lives, whatever state it is in. */
+const counted: Event = (stage, { thing }) => stage.set({ trees: [...new Set([...trees(stage), cellKey(cellOf(thing.at!))])] });
+const uncounted: Event = (stage, { thing }) => stage.set({ trees: trees(stage).filter(key => key !== cellKey(cellOf(thing.at!))) });
 const isTree = (stage: Stage, cell: Cell) => stage.column(cell).some(([, kind]) => kind === 'trunk' || kind === 'sapling');
 /** Trees never stand next to each other, so there is always a way between them. */
 export const crowded = (stage: Stage, cell: Cell): boolean => stage.square(3, cell).some(near => isTree(stage, near));
@@ -62,25 +59,17 @@ function tellOfTree(stage: Stage, cell: Cell, what: string): void {
 export function grow(stage: Stage, [x, y, from]: Place): void {
   for (let z = from; z < from + TRUNK; z++) stage.place('trunk', [x, y, z]);
   stage.place('tree', [x, y, from + TRUNK]);
-  planted(stage, [x, y]);
 }
 
-/** A crown a step drier far from water, or greener near it, for as long as the tree lives; green again, the tree thirsts anew. Not all trees at the same moment: trees are not clocks. */
-function thirsts(stage: Stage, crown: Handle): void {
-  crown.after(DRIES * (0.75 + stage.random() * 0.5), () => {
-    const at = crown.at!, cell = cellOf(at), now = CROWNS.findIndex(found => found.kind === crown.kind);
-    const next = now + (stage.disc(WET, cell).some(near => isWater(stage, near)) ? -1 : 1);
-    if (next < 0) return thirsts(stage, crown);
-    if (next < CROWNS.length) {
-      const placed = stage.place(CROWNS[next]!.kind, at);
-      if (next) thirsts(stage, placed);
-    } else {
-      stage.remove(crown);
-      felled(stage, cell);
-    }
-    tellOfTree(stage, cell, next === CROWNS.length ? 'has died' : next < now ? 'is greener again' : CROWNS[next]!.said);
-  });
-}
+/** A crown becomes the one so many steps drier, or greener; past the last the tree is dead. */
+const turns = (steps: 1 | -1, said?: string): Event => (stage, { thing }) => {
+  const at = thing.at!, next = CROWNS[CROWNS.findIndex(({ kind }) => kind === thing.kind) + steps];
+  if (next) stage.place(next.kind, at);
+  else stage.remove(thing);
+  tellOfTree(stage, cellOf(at), said ?? next?.said ?? 'has died');
+};
+/** Far from water a tree dries out and dies; near it again, it turns green. */
+const THIRST = watered({ worse: turns(1), better: turns(-1, 'is greener again') });
 
 /** A plant drops what it bears up to `far` steps to a side, or on the nearest cell to there that has room. */
 function bears(stage: Stage, plant: Handle, kind: string, far: number): void {
@@ -120,7 +109,6 @@ const chopped: Deed = (stage, { thing, by }) => {
   const cell = cellOf(thing.at!), [x, y] = cell, column = stage.column(cell), stem = column.filter(([, kind]) => kind === 'trunk');
   for (const [z, kind] of column) if (isCrown(kind)) stage.remove(stage.block([x, y, z])!);
   for (const [z] of stem) stage.place('wood', [x, y, z]);
-  felled(stage, cell);
   tire(by!);
   return { told: `You chopped down the tree at ${stage.said(by!, cell)}. Its trunk stands there as wood, ${stem.length} blocks high.` };
 };
@@ -146,7 +134,6 @@ function ignite(stage: Stage, cell: Cell): void {
   flames.after(BURNS, () => {
     const burned = stage.column(cell).filter(([, kind]) => kind === 'trunk' || kind === 'flames').sort((a, b) => b[0] - a[0]);
     for (const [z] of burned) stage.remove(stage.block([x, y, z])!);
-    felled(stage, cell);
     const stoodOn = burned.length ? stage.block([x, y, burned.at(-1)![0] - 1]) : undefined;
     if (stoodOn?.kind === 'grass') stage.place('soil', stoodOn.at!);
   });
@@ -198,59 +185,62 @@ export const wood: Maker<ThingTrait, []> = trait.thing('wood', 'Wood, what is le
 }));
 
 export const trunk: Maker<ThingTrait, []> = trait.thing('trunk', 'The trunk of a tree, under its crown; bare, the tree is dead. It can be chopped down to wood, and burns.', () => ({
-  what: BLOCK, ...ground, called: 'dead tree', sign: 'X',
+  what: BLOCK, ...ground, fertile: true, needs: [GROUND], called: 'dead tree', sign: 'X',
   look: { shape: shapes.trunk(), colour: '#6b4a2e' }, on: { chop: chopped, fire: setOnFire },
   brings: [wood, flames],
 }));
 
-const crown = ({ kind: _, colour, called, sign }: typeof CROWNS[number], more: { on?: ThingTrait['on']; brings?: Maker[] } = {}): ThingDefinition => ({
-  what: BLOCK, ...ground, called, sign, soft: true as const, look: { shape: shapes.treetop(), colour },
-  ...more.brings && { brings: more.brings },
-  on: { chop: chopped, fire: setOnFire, ...more.on },
+const crown = ({ colour, called, sign }: typeof CROWNS[number], thirst: boolean): ThingDefinition & { on: Events } => ({
+  what: BLOCK, ...ground, called, sign, soft: true, look: { shape: shapes.treetop(), colour },
+  needs: [GROUND, ...thirst ? [THIRST] : []],
+  on: { appears: counted, leaves: uncounted, chop: chopped, fire: setOnFire },
 });
 
 /** `thirst`: far from water, it dries out and dies. */
-export const tree: Maker<ThingTrait, [options?: { thirst?: Option<boolean> }]> = trait.thing('tree', `A tree: its green crown on a trunk ${TRUNK} high. It drops apples now and then; it can be chopped down to wood, and burns. With thirst, it needs water within ${WET} steps: further from it, it dries out, withers and dies; with water near again, it turns green.`, ({ thirst = false }: { thirst?: Option<boolean> } = {}) => crown(CROWNS[0], {
-  on: {
-    appears: (stage, { thing }) => {
-      if (stage.option(thirst)) thirsts(stage, thing);
-      bears(stage, thing, 'apple', FALLS);
-    },
-  },
-  brings: [drying, withered, trunk, wood, flames, apple],
-}));
+export const tree: Maker<ThingTrait, [options?: { thirst?: boolean }]> = trait.thing('tree', `A tree: its green crown on a trunk ${TRUNK} high, on fertile ground. It drops apples now and then; it can be chopped down to wood, and burns. With thirst, it needs water within ${WET} steps: further from it, it dries out, withers and dies; with water near again, it turns green.`, ({ thirst = false }: { thirst?: boolean } = {}) => {
+  const green = crown(CROWNS[0], thirst);
+  return {
+    ...green,
+    on: { ...green.on, appears: (stage: Stage, happened: Happened) => { counted(stage, happened); bears(stage, happened.thing, 'apple', FALLS); } },
+    brings: [...thirst ? [drying, withered] : [], trunk, wood, flames, apple],
+  };
+});
 
-export const drying: Maker<ThingTrait, []> = trait.thing('drying', 'A tree drying out, far from water: it drops no apples.', () => crown(CROWNS[1]));
-export const withered: Maker<ThingTrait, []> = trait.thing('withered', 'A withered tree: next it dies, unless water is near.', () => crown(CROWNS[2]));
+export const drying: Maker<ThingTrait, []> = trait.thing('drying', 'A tree drying out, far from water: it drops no apples.', () => crown(CROWNS[1], true));
+export const withered: Maker<ThingTrait, []> = trait.thing('withered', 'A withered tree: next it dies, unless water is near.', () => crown(CROWNS[2], true));
 
-export const bush: Maker<ThingTrait, []> = trait.thing('bush', 'A bush that drops poison berries; chopped down, nothing is left of it.', () => ({
-  what: BLOCK, ...ground, called: 'bush', sign: 'B', soft: true,
+export const bush: Maker<ThingTrait, []> = trait.thing('bush', 'A bush on fertile ground that drops poison berries; chopped down, nothing is left of it.', () => ({
+  what: BLOCK, ...ground, called: 'bush', sign: 'B', soft: true, needs: [GROUND],
   look: { shape: shapes.bush(), colour: '#3f6b3a' },
   on: { chop: cleared, fire: 'It is too green to burn.', appears: (stage, { thing }) => bears(stage, thing, 'berry', 1) },
   brings: [berry],
 }));
 
 export const flames: Maker<ThingTrait, []> = trait.thing('flames', 'A tree burning down: it may set the trees near it on fire; where it stood on grass, soil is left.', () => ({
-  what: BLOCK, ...ground, called: 'burning tree', sign: 'F', soft: true,
-  look: { shape: shapes.flames(), colour: '#e8692a' }, on: { chop: 'It burns.', fire: 'It burns already.' },
+  what: BLOCK, ...ground, called: 'burning tree', sign: 'F', soft: true, needs: [GROUND],
+  look: { shape: shapes.flames(), colour: '#e8692a' }, on: { leaves: uncounted, chop: 'It burns.', fire: 'It burns already.' },
   brings: [soil],
 }));
 
 export const sapling: Maker<ThingTrait, []> = trait.thing('sapling', 'A young tree, grown from an apple: it grows into a tree where it has room.', () => ({
-  what: BLOCK, ...ground, called: 'young tree', sign: 't', soft: true,
+  what: BLOCK, ...ground, called: 'young tree', sign: 't', soft: true, needs: [GROUND],
   look: { shape: shapes.sprout(), colour: '#7bbf5a' },
   on: {
     chop: 'It is too young to give wood.',
     fire: setOnFire,
-    appears: (stage, { thing }) => thing.every(90, () => {
-      const [x, y, z] = thing.at!;
-      if (Array.from({ length: TRUNK }, (_, up) => z + 1 + up).every(level => !stage.block([x, y, level]))) grow(stage, [x, y, z]);
-    }),
+    leaves: uncounted,
+    appears: (stage, { thing }) => {
+      counted(stage, { thing });
+      thing.every(90, () => {
+        const [x, y, z] = thing.at!;
+        if (Array.from({ length: TRUNK }, (_, up) => z + 1 + up).every(level => !stage.block([x, y, level]))) grow(stage, [x, y, z]);
+      });
+    },
   },
   brings: [tree, flames],
 }));
 
-export const apple: Maker<ThingTrait, []> = trait.thing('apple', 'An apple: eaten, it gives strength and heals one who is sick; left lying on grass or soil, it grows into a young tree.', () => ({
+export const apple: Maker<ThingTrait, []> = trait.thing('apple', 'An apple: eaten, it gives strength and heals one who is sick; left lying on fertile ground, it grows into a young tree.', () => ({
   what: ITEM, called: 'apple', look: { shape: shapes.apple(), colour: '#c0392b' },
   on: {
     eat(stage, { thing, by }) {
@@ -264,12 +254,11 @@ export const apple: Maker<ThingTrait, []> = trait.thing('apple', 'An apple: eate
     appears: (stage, { thing }) => {
       const at = thing.at!;
       thing.after(120, () => {
-        const cell = cellOf(at), under = stage.block([at[0], at[1], at[2] - 1]);
+        const cell = cellOf(at);
         const lies = !!thing.at && same(thing.at, at), room = trees(stage).length < MOST_TREES && !stage.bodyAt(at) && !crowded(stage, cell);
-        if (!lies || !room || (under?.kind !== 'soil' && under?.kind !== 'grass')) return;
+        if (!lies || !room || !stage.stays('sapling', at)) return;
         for (const other of stage.items(at)) stage.remove(other);
         stage.place('sapling', at);
-        planted(stage, cell);
       });
     },
   },

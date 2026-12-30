@@ -14,7 +14,7 @@
       {
         "kind": "thing",
         "name": "apple",
-        "about": "An apple: eaten, it gives strength and heals one who is sick; left lying on grass or soil, it grows into a young tree."
+        "about": "An apple: eaten, it gives strength and heals one who is sick; left lying on fertile ground, it grows into a young tree."
       },
       {
         "kind": "thing",
@@ -24,7 +24,7 @@
       {
         "kind": "thing",
         "name": "bush",
-        "about": "A bush that drops poison berries; chopped down, nothing is left of it."
+        "about": "A bush on fertile ground that drops poison berries; chopped down, nothing is left of it."
       },
       {
         "kind": "thing",
@@ -64,7 +64,7 @@
       {
         "kind": "thing",
         "name": "leaf-tree",
-        "about": "A tree with leaves that only stands there: it bears nothing, and cannot be chopped down."
+        "about": "A tree with leaves that only stands there, on fertile ground: it bears nothing, and cannot be chopped down."
       },
       {
         "kind": "thing",
@@ -74,7 +74,7 @@
       {
         "kind": "thing",
         "name": "reeds",
-        "about": "High reeds, on fertile ground: one walks through them, and what lies in them is seen only from one step away."
+        "about": "A belt of high reeds, on fertile ground: one walks through it, and what lies in it is seen only from one step away. With thirst, it stays only near water, within 5 steps: further off, it thins out until nothing is left; with water near again, it thickens."
       },
       {
         "kind": "thing",
@@ -109,7 +109,7 @@
       {
         "kind": "thing",
         "name": "tree",
-        "about": "A tree: its green crown on a trunk 2 high. It drops apples now and then; it can be chopped down to wood, and burns. With thirst, it needs water within 5 steps: further from it, it dries out, withers and dies; with water near again, it turns green."
+        "about": "A tree: its green crown on a trunk 2 high, on fertile ground. It drops apples now and then; it can be chopped down to wood, and burns. With thirst, it needs water within 5 steps: further from it, it dries out, withers and dies; with water near again, it turns green."
       },
       {
         "kind": "thing",
@@ -124,7 +124,7 @@
       {
         "kind": "thing",
         "name": "wheat",
-        "about": "High wheat, on fertile ground: one walks through it, and what lies in it is seen only from one step away."
+        "about": "High wheat, on fertile ground: one walks through it, and what lies in it is seen only from one step away. With thirst, it stays only near water, within 5 steps: further off, it thins out until nothing is left; with water near again, it thickens."
       },
       {
         "kind": "thing",
