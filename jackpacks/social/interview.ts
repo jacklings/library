@@ -16,7 +16,7 @@ const QUIET = 'Everyone is quiet now. Ask more, or end the interview if you unde
 
 const tools: Record<string, HostTool> = {
   ask: {
-    about: 'Ask everyone here a question, or say something to them all.', args: { text: { type: 'text' } }, look: { icon: 'mic', words: 'text' },
+    about: 'Ask everyone here a question, or say something to them all.', args: { text: { type: 'text', about: 'the words to say' } }, look: { icon: 'mic', words: 'text' },
     does(stage, { text }) {
       for (const one of stage.present()) stage.tell(one, `${stage.hostName}: "${text}"`);
       return { told: 'Everyone heard you.' };
