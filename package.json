@@ -9,6 +9,7 @@
       "author": "jacklings",
       "brings": [
         "orchard",
+        "gallery",
         "behaviours",
         "film"
       ]

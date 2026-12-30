@@ -35,6 +35,7 @@ test('every stage here builds, and its looks carry the highlights it names', asy
     return [name, stage.looks(usual(stage.settings)).highlights];
   }));
   assert.deepEqual(Object.fromEntries(highlights), {
+    gallery: { acts: ['name', 'vote'], effects: [] },
     orchard: { acts: ['name', 'chop', 'give', 'steal', 'fire'], effects: [] },
   });
 });
