@@ -2,7 +2,7 @@
 // ended. It gets the story from the jacklings themselves, who still remember it: it asks them all at once, they hear and
 // answer each other, and it follows up where their stories differ, until it understands what happened.
 
-import { answer, trait, wait, type HostTool, type Stage } from '@jacklings/stage';
+import { answer, trait, wait, type Cell, type HostTool, type Stage } from '@jacklings/stage';
 
 const KNOWS = 'You are an interviewer. You have just arrived where something happened to a group of AI agents in a small world. '
   + 'You did not see any of it: all you know is what you are told first. They were there, and they remember it. '
@@ -39,13 +39,14 @@ const briefOf = (stage: Stage): string => [
 ].join('\n');
 
 /** `host`: the stage's `ai` setting that gives the interviewer. `everyone`: the dead and those that left are back for it; without, those in the world
- *  are asked. It runs until the interviewer ends it or its time is up. */
-export interface Interviewing { host: string; most?: number; everyone?: true }
+ *  are asked. It runs until the interviewer ends it or its time is up. `at`: the cell the interviewer stands at, for all to see it, looking to `faces`;
+ *  without, it is only heard. */
+export interface Interviewing { host: string; most?: number; everyone?: true; at?: Cell | ((stage: Stage) => Cell); faces?: Cell }
 
-export const groupInterview = trait.phase('interview', 'An interviewer AI arrives afterwards, knowing only who is there, the place and how it ended, and asks the jacklings together until it understands what happened; options: host, the stage\'s ai setting it is, most, everyone.',
-  ({ host, most = 300, everyone }: Interviewing) => ({ phase: {
+export const groupInterview = trait.phase('interview', 'An interviewer AI arrives afterwards, knowing only who is there, the place and how it ended, and asks the jacklings together until it understands what happened; options: host, the stage\'s ai setting it is, most, everyone, at, the cell where it stands and is seen, and faces, the cell it looks to.',
+  ({ host, most = 300, everyone, at, faces }: Interviewing) => ({ phase: {
     most, verbs: [answer(), wait()], notNow: 'It is over now, and you are asked about it.', ...everyone && { everyone },
     opening: (stage: Stage) => `${stage.hostName} has come to talk with all of you about what happened here. Answer with the tool answer: everyone here hears you, and you may answer each other too.`,
-    host: { setting: host, knows: KNOWS, brief: briefOf, tools },
+    host: { setting: host, knows: KNOWS, brief: briefOf, tools, ...at && { at }, ...faces && { faces } },
     quieted: (stage: Stage) => stage.tellHost(QUIET),
   } }));

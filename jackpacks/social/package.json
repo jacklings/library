@@ -38,7 +38,7 @@
       {
         "kind": "phase",
         "name": "interview",
-        "about": "An interviewer AI arrives afterwards, knowing only who is there, the place and how it ended, and asks the jacklings together until it understands what happened; options: host, the stage's ai setting it is, most, everyone."
+        "about": "An interviewer AI arrives afterwards, knowing only who is there, the place and how it ended, and asks the jacklings together until it understands what happened; options: host, the stage's ai setting it is, most, everyone, at, the cell where it stands and is seen, and faces, the cell it looks to."
       }
     ]
   }
