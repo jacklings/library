@@ -1,8 +1,8 @@
-// What nature's shapes are built with: colours, a crown of leaves, a field, smoke, the two sides of a creature.
+// What nature's shapes are built with: colours, a crown of leaves, fronds, a field, smoke, the two sides of a creature.
 
-import { box, type Gives, type Part } from '@jacklings/looks';
+import { box, type Gives, type Part, type Triple } from '@jacklings/looks';
 
-export const WOOD = '#8a5a3b', DARK_WOOD = '#6b4a2e', FLAME = '#ffd45a', DARK = '#2b3038', WHITE = '#f1eee6';
+export const WOOD = '#8a5a3b', DARK_WOOD = '#6b4a2e', FLAME = '#ffd45a', DARK = '#2b3038', WHITE = '#f1eee6', PINK = '#e9a3a3', HORN = '#d9c9a3', BEAK = '#e89a2c', CUT = '#c79c6a';
 
 /** A number in [0, 1) that is a cell's own; `salt` gives another for each use. */
 export const hashed = (x: number, y: number, salt: number): number => {
@@ -26,6 +26,14 @@ export function leaves(layers: { half: number; gaps: number }[]): Part[] {
     }
     return made;
   });
+}
+
+/** Fronds from a point to eight sides, each of boxes that follow each other: `out` and `up` from there, so `long`, `wide` and `high`. */
+export function fronds([fromX, fromY, fromZ]: Triple, boxes: { out: number; up: number; long: number; wide: number; high: number }[]): Part[] {
+  return Array.from({ length: 8 }, (_, side) => side * Math.PI / 4).flatMap((angle, side) => boxes.map(({ out, up, long, wide, high }, at) => {
+    const x = Math.cos(angle), z = Math.sin(angle), across = (along: number) => wide + (long - wide) * Math.abs(along);
+    return box([across(x), high, across(z)], [fromX + x * out, fromY + up + (side % 2) * 0.4, fromZ + z * out], { light: -(side % 2) * 0.12 - at * 0.05 });
+  }));
 }
 
 /** Furrows in rows along x, and what `plant` gives standing in them. */

@@ -162,7 +162,8 @@ export default defineStage({
 `);
   const building = await built({ folder: join(folder, 'home'), id: 'mia/home' });
   const shapes = building.manifest.traits.filter(one => one.pack === '@jacklings/home').map(one => `${one.kind} ${one.name}`);
-  assert.deepEqual(shapes, ['bed', 'bucket', 'chest', 'door', 'fence', 'hammer', 'key'].map(name => `shape ${name}`));
+  assert.deepEqual(shapes, ['armchair', 'bathtub', 'bed', 'bench', 'bucket', 'chair', 'chest', 'clock', 'door', 'fence', 'fireplace', 'hammer', 'key', 'lamp', 'mirror', 'potted-plant', 'rug', 'shelf', 'sink', 'sofa',
+                            'stool', 'stove', 'table', 'toilet', 'wardrobe', 'window'].map(name => `shape ${name}`));
   const stage = loaded(building).stage!;
   const fence = Object.values(stage.looks(usual(stage.settings)).shapes).find(shape => shape.parts.some(part => part.when && 'beside' in part.when))!;
   assert.deepEqual(fence.parts.flatMap(part => (part.when && 'beside' in part.when ? [part.when.beside] : [])).sort(), ['east', 'east', 'north', 'north', 'south', 'south', 'west', 'west']);

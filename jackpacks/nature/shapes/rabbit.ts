@@ -1,7 +1,6 @@
 import { box, shape } from '@jacklings/looks';
-import { DARK, bothSides } from './parts.ts';
+import { DARK, PINK, bothSides } from './parts.ts';
 
-const PINK = '#e9a3a3';
 const HOPS = 0.28 * 16;
 
 export const rabbit = shape([

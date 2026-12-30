@@ -1,6 +1,6 @@
 {
   "name": "@jacklings/home",
-  "description": "What a jackling has around a house: the shapes of a hammer, a key and a bucket, a door, a chest, a bed and a fence that joins its neighbours.",
+  "description": "What a jackling has around a house: the shapes of a hammer, a key and a bucket; a door, a window and a fence that joins its neighbours; a chair, a stool, a bench, a sofa, an armchair and a bed; a table, a shelf, a wardrobe and a chest; a stove, a fireplace, a sink, a bathtub and a toilet; a lamp, a rug, a mirror, a clock and a potted plant.",
   "license": "MIT",
   "type": "module",
   "exports": "./index.ts",
@@ -13,8 +13,23 @@
     "traits": [
       {
         "kind": "shape",
+        "name": "armchair",
+        "about": "A soft armchair with a high back."
+      },
+      {
+        "kind": "shape",
+        "name": "bathtub",
+        "about": "A porcelain bathtub full of water, on golden feet, with a tap."
+      },
+      {
+        "kind": "shape",
         "name": "bed",
         "about": "A wooden bed with a white sheet, a pillow and a cover."
+      },
+      {
+        "kind": "shape",
+        "name": "bench",
+        "about": "A wooden bench with a back, as wide as a block: side by side, benches make a longer one."
       },
       {
         "kind": "shape",
@@ -23,8 +38,18 @@
       },
       {
         "kind": "shape",
+        "name": "chair",
+        "about": "A wooden chair with a back."
+      },
+      {
+        "kind": "shape",
         "name": "chest",
         "about": "A chest with a lid, iron bands and a golden lock."
+      },
+      {
+        "kind": "shape",
+        "name": "clock",
+        "about": "A grandfather clock, its hands turning and its golden pendulum swinging."
       },
       {
         "kind": "shape",
@@ -38,6 +63,11 @@
       },
       {
         "kind": "shape",
+        "name": "fireplace",
+        "about": "A fireplace of bricks with a wooden mantel, a fire burning in it, its chimney smoking."
+      },
+      {
+        "kind": "shape",
         "name": "hammer",
         "about": "A hammer, its iron head on a wooden handle."
       },
@@ -45,6 +75,71 @@
         "kind": "shape",
         "name": "key",
         "about": "A golden key."
+      },
+      {
+        "kind": "shape",
+        "name": "lamp",
+        "about": "A standing lamp that shines under its shade."
+      },
+      {
+        "kind": "shape",
+        "name": "mirror",
+        "about": "A tall standing mirror in its frame."
+      },
+      {
+        "kind": "shape",
+        "name": "potted-plant",
+        "about": "A leafy plant in a pot."
+      },
+      {
+        "kind": "shape",
+        "name": "rug",
+        "about": "A flat rug with a light border, a pattern and fringes."
+      },
+      {
+        "kind": "shape",
+        "name": "shelf",
+        "about": "A tall shelf of boards, with books in many colours."
+      },
+      {
+        "kind": "shape",
+        "name": "sink",
+        "about": "A porcelain sink on its foot, with a tap."
+      },
+      {
+        "kind": "shape",
+        "name": "sofa",
+        "about": "A sofa with two cushions and armrests."
+      },
+      {
+        "kind": "shape",
+        "name": "stool",
+        "about": "A wooden stool."
+      },
+      {
+        "kind": "shape",
+        "name": "stove",
+        "about": "An iron stove with four hotplates, a fire behind its oven door, and a pipe."
+      },
+      {
+        "kind": "shape",
+        "name": "table",
+        "about": "A wooden table on four legs."
+      },
+      {
+        "kind": "shape",
+        "name": "toilet",
+        "about": "A porcelain toilet, its lid up, with a cistern."
+      },
+      {
+        "kind": "shape",
+        "name": "wardrobe",
+        "about": "A tall wardrobe with two doors and golden knobs."
+      },
+      {
+        "kind": "shape",
+        "name": "window",
+        "about": "A window of four panes in its frame, with a sill."
       }
     ]
   }

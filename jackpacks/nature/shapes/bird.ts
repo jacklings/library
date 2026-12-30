@@ -1,7 +1,6 @@
 import { box, shape, type Motion } from '@jacklings/looks';
-import { DARK, bothSides } from './parts.ts';
+import { BEAK, DARK, bothSides } from './parts.ts';
 
-const BEAK = '#e89a2c';
 /** How high a bird flies up while its stage says it is `flying`. */
 const FLIES = 1.4 * 16;
 

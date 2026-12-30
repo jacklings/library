@@ -98,6 +98,11 @@
       },
       {
         "kind": "shape",
+        "name": "bear",
+        "about": "A bear, big and heavy."
+      },
+      {
+        "kind": "shape",
         "name": "berry",
         "about": "A berry."
       },
@@ -118,8 +123,33 @@
       },
       {
         "kind": "shape",
+        "name": "chicken",
+        "about": "A chicken with a red comb."
+      },
+      {
+        "kind": "shape",
+        "name": "cow",
+        "about": "A cow with dark patches and horns."
+      },
+      {
+        "kind": "shape",
         "name": "crop",
         "about": "A field of green crop in rows."
+      },
+      {
+        "kind": "shape",
+        "name": "deer",
+        "about": "A deer with antlers."
+      },
+      {
+        "kind": "shape",
+        "name": "fern",
+        "about": "A fern, its fronds arching to all sides."
+      },
+      {
+        "kind": "shape",
+        "name": "fir",
+        "about": "A whole fir, its branches in tiers, higher than two blocks."
       },
       {
         "kind": "shape",
@@ -143,6 +173,16 @@
       },
       {
         "kind": "shape",
+        "name": "goat",
+        "about": "A goat with horns and a beard."
+      },
+      {
+        "kind": "shape",
+        "name": "horse",
+        "about": "A horse, with a dark mane and tail."
+      },
+      {
+        "kind": "shape",
         "name": "log",
         "about": "A log of wood, lying."
       },
@@ -153,8 +193,28 @@
       },
       {
         "kind": "shape",
+        "name": "palm",
+        "about": "A whole palm, its trunk bent, its fronds wider than a block."
+      },
+      {
+        "kind": "shape",
+        "name": "pig",
+        "about": "A pig with a curly tail."
+      },
+      {
+        "kind": "shape",
+        "name": "pumpkin",
+        "about": "A ribbed pumpkin with its stalk."
+      },
+      {
+        "kind": "shape",
         "name": "rabbit",
         "about": "A rabbit."
+      },
+      {
+        "kind": "shape",
+        "name": "reeds",
+        "about": "Reeds with brown heads, for the edge of the water."
       },
       {
         "kind": "shape",
@@ -188,6 +248,16 @@
       },
       {
         "kind": "shape",
+        "name": "stump",
+        "about": "The stump of a tree cut down, with its rings."
+      },
+      {
+        "kind": "shape",
+        "name": "sunflower",
+        "about": "A tall sunflower, its head to the front."
+      },
+      {
+        "kind": "shape",
         "name": "tall-grass",
         "about": "Tall grass, blades of different heights."
       },
@@ -200,6 +270,16 @@
         "kind": "shape",
         "name": "trunk",
         "about": "The trunk of a tree."
+      },
+      {
+        "kind": "shape",
+        "name": "water-lily",
+        "about": "Water lilies, one in blossom, that lie on the water under their block."
+      },
+      {
+        "kind": "shape",
+        "name": "wolf",
+        "about": "A wolf, its tail bushy."
       }
     ]
   }
