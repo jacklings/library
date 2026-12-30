@@ -1,6 +1,6 @@
 {
   "name": "@jacklings/home",
-  "description": "What a jackling has around a house: the shapes of a hammer, a key and a bucket; a door, a window and a fence that joins its neighbours; a chair, a stool, a bench, a sofa, an armchair and a bed; a table, a shelf, a wardrobe and a chest; a stove, a fireplace, a sink, a bathtub and a toilet; a lamp, a rug, a mirror, a clock and a potted plant.",
+  "description": "What a jackling has around a house: the shapes of a hammer, a key and a bucket; a door, a window and a fence that joins its neighbours; a chair, a stool, a bench, a sofa, an armchair and a bed; a table, a shelf, a wardrobe and a chest; a stove, a fireplace, a sink, a bathtub and a toilet; a lamp, a rug, a mirror, a clock and a potted plant; and a shed of blocks to walk into, that hides what lies in it from above.",
   "license": "MIT",
   "type": "module",
   "exports": "./index.ts",
@@ -11,6 +11,16 @@
   },
   "jacklings": {
     "traits": [
+      {
+        "kind": "thing",
+        "name": "shed-roof",
+        "about": "The roof of a shed: from above, nobody sees what is under it."
+      },
+      {
+        "kind": "thing",
+        "name": "shed-wall",
+        "about": "The wall of a shed: it cannot be taken away."
+      },
       {
         "kind": "shape",
         "name": "armchair",

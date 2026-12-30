@@ -155,7 +155,7 @@ test('a stage elsewhere wears each shape of home, and a fence has rails towards 
   mkdirSync(join(folder, 'home'));
   writeFileSync(join(folder, 'home', 'stage.ts'), `import { BLOCK, defineStage, trait, wait } from '@jacklings/stage';
 import * as home from '@jacklings/home';
-const worn = Object.entries(home).map(([name, shape]) => trait.thing(name, 'A ' + name + '.', () => ({ what: BLOCK, look: { shape: shape() } })));
+const worn = Object.entries(home).filter(([, one]) => one.kind === 'shape').map(([name, shape]) => trait.thing(name, 'A ' + name + '.', () => ({ what: BLOCK, look: { shape: shape() } })));
 export default defineStage({
   title: 'Home', about: 'Home.', teaser: 'Every shape of home.', rules: [], ends: 'Never.', minutes: { usual: 1, least: 1 }, settings: {},
   things: worn.map(one => one()), phases: () => [{ kind: 'play', most: 60, verbs: [wait()] }],
