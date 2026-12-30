@@ -49,14 +49,14 @@ JavaScript with its types and makes its `.jackpack`, as anyone's, v1 unless `--v
 
 | Package | What |
 |---|---|
-| `@jacklings/body` | Walking, jumping and sitting down, on a seat or on the ground; saying, whispering and shouting; eating. Others hear the steps and the words (`heard`, for a stage's own sounds). Where one dies, its body lies for a while (`corpse`). |
+| `@jacklings/body` | Walking, jumping and sitting down, on a seat or on the ground; saying, whispering and shouting; eating. A stage can seat one from the start (`seat`). Others hear the steps and the words (`heard`, for a stage's own sounds). Where one dies, its body lies for a while (`corpse`). |
 | `@jacklings/orientation` | Looking around or closely, the clock, and the sights: `sight` in words, `map` drawn from above and from the front; a sign post. |
 | `@jacklings/jacktions` | Taking, putting, giving, throwing and pushing; ringing and pressing; chopping, digging and setting on fire; and the shapes bell, button, axe, shovel, sheet and ball. |
 | `@jacklings/social` | The verb `name`, to name things, places, others or oneself; the verb `vote`: everyone votes in secret for the one they want out, the one with the most votes is out, and after a tie there is a second vote, then a lot; with an announcement and the ballots; the phases `epilogue`, where the jacklings talk it over, and `groupInterview`, an interviewer AI asking them together what happened. |
 | `@jacklings/sins` | Stealing. |
 | `@jacklings/home` | The shapes of what a jackling has around a house: a hammer, a key and a bucket; a door, a window, and a fence that joins a fence beside it; a chair, a stool, a bench, a sofa, an armchair and a bed; a table, a shelf, a wardrobe and a chest; a stove, a fireplace, a sink, a bathtub and a toilet; a lamp, a rug, a mirror, a clock and a potted plant. |
 | `@jacklings/camping` | A log and a hammock to sit on; the shapes of a campfire, a tent and a lantern. |
-| `@jacklings/nature` | Land and water, trees in all their states, wood, apples, bushes and berries, rabbits; the shapes of birds, chickens, fish, foxes, wolves, bears, deer, horses, cows, pigs, goats, sheep, firs, palms, stumps, cacti, ferns, reeds, water lilies, flowers, sunflowers, pumpkins, mushrooms, tall grass, fields sown, green and ripe, rocks, stones and logs; and makers of an island's land. |
+| `@jacklings/nature` | Land and water, trees in all their states, wood, apples, bushes and berries; deer, foxes, goats, horses, sheep and rabbits that wander about, and `wandering` for other animals; the shapes of birds, chickens, fish, foxes, wolves, bears, deer, horses, cows, pigs, goats, sheep, firs, palms, stumps, cacti, ferns, reeds, water lilies, flowers, sunflowers, pumpkins, mushrooms, tall grass, fields sown, green and ripe, rocks, stones and logs; and makers of an island's land. |
 
 `jacklings stages` lists the JackPacks each stage is built with.
 

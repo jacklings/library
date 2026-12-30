@@ -73,7 +73,8 @@ export function lookedAt(stage: Stage, me: Body, cell: Cell): string {
 export interface Seen {
   cells: Map<string, string>;
   beings: string[];
-  who: Set<Body['id']>;
+  /** Whom it saw of those that wake it as they come into sight. */
+  waking: Set<Body['id']>;
   feet: string;
   at: Cell;
   reach: number;
@@ -88,7 +89,7 @@ export function around(stage: Stage, me: Body): Seen {
   const others = stage.bodies().filter(other => other !== me && stage.sees(me, other.cell));
   const beings = others.map(other => `${stage.who(me, other)} is at ${whereIs(stage, me, other)}${holding(stage, other)}.${
     [noticed(stage, me, other, false)].filter(Boolean).map(text => ` ${text}`).join('')}`);
-  return { cells, beings, who: new Set(others.map(other => other.id)), feet: atFeet(stage, me), at: me.cell, reach };
+  return { cells, beings, waking: new Set(others.filter(other => !stage.thingOf(other)?.quiet).map(other => other.id)), feet: atFeet(stage, me), at: me.cell, reach };
 }
 
 /** Places that look alike, said once: "(1, 0), (2, 0): 0, a block of grass". Of `all` around, the most of them, if many, as all the others. */
@@ -108,11 +109,11 @@ function glimpse(stage: Stage, me: Body, keep: boolean): string[] {
   return lines;
 }
 
-/** Something other than somebody moving: what is new wakes it. */
+/** What is new wakes it: anything but somebody moving in its sight, or one that is quiet. */
 function startles(stage: Stage, me: Body, lines: string[]): boolean {
   const before = sawLast.get(me), now = around(stage, me);
   const moved = now.beings.filter(line => !before?.beings.includes(line));
-  return lines.length > moved.length || [...now.who].some(id => !before?.who.has(id));
+  return lines.length > moved.length || [...now.waking].some(id => !before?.waking.has(id));
 }
 
 /** What changed in sight of one that saw before. */

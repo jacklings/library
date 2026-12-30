@@ -1,4 +1,4 @@
-// Sitting, played with no AI: on a seat and on the ground, and how it ends.
+// Sitting, played with no AI: on a seat and on the ground, seated by the stage, and how it ends.
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { before, test } from 'node:test';
@@ -74,4 +74,19 @@ test('a seat that goes from under one ends its sitting', async () => {
   assert.deepEqual([body(camped, 1).at, body(camped, 1).sits], [[1, 0, 0], undefined]);
   assert.doesNotMatch(await act(1, 'look'), /You sit/);
   assert.equal(await act(1, 'sit'), 'You sit down on the ground.');
+});
+
+test('a stage seats a jackling as it enters: the record has it seated from its first line, and it walks away and sits down again as any other', async () => {
+  const meadow = await played(loaded(await built({ folder: join(import.meta.dirname, 'stages', 'meadow'), id: 'test/meadow' })).stage!, {
+    seed: 1, params: { settings: {}, cast: [{ role: 'jackling', model: '', prompt: '', count: 2 }], saving: 'medium', minutes: 10 },
+  }), { act, lines } = meadow;
+  const entered = lines.filter(line => line.type === 'enter').map(({ t, thing }) => ({ t, at: thing.at, sits: thing.sits }));
+  assert.deepEqual(entered, [{ t: 0, at: [0, -1, 0], sits: 0.375 }, { t: 0, at: [-1, 0, 0], sits: 0.375 }]);
+  assert.ok(!lines.some(line => line.type === 'change' && 'sits' in line.now));
+  assert.match(await act(1, 'look'), /You sit on the log\./);
+  assert.equal(await act(1, 'sit', { where: 'here' }), 'You sit on the log already.');
+  await act(1, 'walk', { path: '1 south' });
+  assert.equal(body(meadow, 1).sits, undefined);
+  assert.equal(await act(1, 'sit', { what: 'log', where: '1 north' }), 'You sit down on the log.');
+  assert.deepEqual(body(meadow, 1), { at: [0, -1, 0], turn: 0, sits: 0.375 });
 });

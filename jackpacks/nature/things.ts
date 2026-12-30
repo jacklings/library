@@ -1,9 +1,9 @@
 // The things of nature: the ground and the water, trees that bear apples, dry out without water and burn,
-// bushes with poison berries, and rabbits. What a verb does to one, it says by the verb's name: `chop`,
+// bushes with poison berries. What a verb does to one, it says by the verb's name: `chop`,
 // `dig`, `fire`, `eat`. A jackling's `strength` fact, if it has one, is what an apple gives, and digging and
 // chopping cost. A berry makes the one who eats it `sick`, a fact an apple takes away: what being sick does, the stage says.
 
-import { BLOCK, CREATURE, ITEM, SIDES, cellKey, isBody, sideOf, trait, type ActAnswer, type Body, type Cell, type Deed, type Handle, type Maker, type Option, type Place, type Stage, type ThingDefinition, type ThingTrait } from '@jacklings/stage';
+import { BLOCK, ITEM, SIDES, cellKey, isBody, trait, type ActAnswer, type Body, type Cell, type Deed, type Handle, type Maker, type Option, type Place, type Stage, type ThingDefinition, type ThingTrait } from '@jacklings/stage';
 import * as shapes from './shapes/index.ts';
 import { isWater } from './water.ts';
 
@@ -27,8 +27,6 @@ const WET = 5;
 /** Seconds, more or less, until a tree is one stage drier, or greener. */
 const DRIES = 100;
 const ROTS = 180;
-/** How far a rabbit smells apples. */
-const SMELL = 3;
 
 /** A tree's crown, from green to dry. Past the last the tree is dead: a bare trunk. */
 const CROWNS = [
@@ -293,26 +291,5 @@ export const berry: Maker<ThingTrait, []> = trait.thing('berry', 'A poison berry
       thing.set({ rotting: true });
       thing.after(ROTS, () => stage.remove(thing));
     },
-  },
-}));
-
-export const rabbit: Maker<ThingTrait, []> = trait.thing('rabbit', 'A rabbit: it goes for apples that lie near it and eats them; else it hops about.', () => ({
-  what: CREATURE, called: 'rabbit', abilities: { climbs: 1 }, look: { shape: shapes.rabbit(), colour: '#d8d2c4' },
-  on: {
-    appears: (stage, { thing: me }) => me.every(4, () => {
-      const apple = stage.items(me.at).find(item => item.kind === 'apple');
-      if (apple) return stage.remove(apple);
-      const [x, y] = me.cell, smelled = stage.square(2 * SMELL + 1, me.cell)
-        .filter(found => stage.items(found).some(item => item.kind === 'apple'))
-        .sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y))[0];
-      const dx = smelled ? smelled[0] - x : 0, dy = smelled ? smelled[1] - y : 0;
-      const towards = sideOf(dx, dy);
-      const step = stage.stepTo(me, stage.next(me.cell, smelled ? towards : Object.keys(SIDES)[stage.random(0, 4)]!));
-      const to = 'to' in step ? step.to : undefined;
-      if (to && me.at[2] - to[2] <= 1 && !stage.bodyAt(to) && !stage.block(to)) {
-        stage.turn(me, [to[0] - x, to[1] - y]);
-        stage.move(me, to);
-      }
-    }),
   },
 }));

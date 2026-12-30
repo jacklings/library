@@ -1,6 +1,6 @@
 {
   "name": "@jacklings/nature",
-  "description": "The things of nature: land and water, trees that bear apples, dry out and burn, bushes with poison berries, and rabbits; and makers of an island's land.",
+  "description": "The things of nature: land and water, trees that bear apples, dry out and burn, bushes with poison berries, and animals that wander about; and makers of an island's land.",
   "license": "MIT",
   "type": "module",
   "exports": "./index.ts",
@@ -28,6 +28,11 @@
       },
       {
         "kind": "thing",
+        "name": "deer",
+        "about": "A deer that wanders about, and often stands and looks."
+      },
+      {
+        "kind": "thing",
         "name": "drying",
         "about": "A tree drying out, far from water: it drops no apples."
       },
@@ -38,13 +43,28 @@
       },
       {
         "kind": "thing",
+        "name": "fox",
+        "about": "A fox that wanders about."
+      },
+      {
+        "kind": "thing",
+        "name": "goat",
+        "about": "A goat that wanders about, two levels up in a step."
+      },
+      {
+        "kind": "thing",
         "name": "grass",
         "about": "Grass over soil: dug out, it comes out as soil."
       },
       {
         "kind": "thing",
+        "name": "horse",
+        "about": "A horse that wanders about, grazing."
+      },
+      {
+        "kind": "thing",
         "name": "rabbit",
-        "about": "A rabbit: it goes for apples that lie near it and eats them; else it hops about."
+        "about": "A rabbit: it goes for apples that lie near it and eats them; else it hops about. Who waits wakes as it comes into sight, unless it is quiet."
       },
       {
         "kind": "thing",
@@ -55,6 +75,11 @@
         "kind": "thing",
         "name": "sapling",
         "about": "A young tree, grown from an apple: it grows into a tree where it has room."
+      },
+      {
+        "kind": "thing",
+        "name": "sheep",
+        "about": "A sheep that wanders about, grazing."
       },
       {
         "kind": "thing",

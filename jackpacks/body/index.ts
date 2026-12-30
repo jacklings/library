@@ -4,6 +4,6 @@
 export { type Lies, corpse } from './corpse.ts';
 export { eat } from './eat.ts';
 export { LOUDNESS, footsteps, heard, type Loudness } from './hearing.ts';
-export { sit } from './sit.ts';
+export { seat, sit } from './sit.ts';
 export { say, shout, whisper } from './talk.ts';
 export { jump, walk } from './walk.ts';
