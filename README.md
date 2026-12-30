@@ -56,7 +56,7 @@ JavaScript with its types and makes its `.jackpack`, as anyone's, v1 unless `--v
 | `@jacklings/sins` | Stealing. |
 | `@jacklings/home` | The shapes of what a jackling has around a house: a hammer, a key and a bucket; a door, a window, and a fence that joins a fence beside it; a chair, a stool, a bench, a sofa, an armchair and a bed; a table, a shelf, a wardrobe and a chest; a stove, a fireplace, a sink, a bathtub and a toilet; a lamp, a rug, a mirror, a clock and a potted plant. |
 | `@jacklings/camping` | A log and a hammock to sit on; the shapes of a campfire, a tent and a lantern. |
-| `@jacklings/nature` | Land and water, trees in all their states, wood, apples, bushes and berries; deer, foxes, goats, horses, sheep and rabbits that wander about, and `wandering` for other animals; the shapes of birds, chickens, fish, foxes, wolves, bears, deer, horses, cows, pigs, goats, sheep, firs, palms, stumps, cacti, ferns, reeds, water lilies, flowers, sunflowers, pumpkins, mushrooms, tall grass, fields sown, green and ripe, rocks, stones and logs; and makers of an island's land. |
+| `@jacklings/nature` | Land and water, trees in all their states, wood, apples, bushes and berries; deer, foxes, goats, horses, sheep and rabbits that wander about, and `wandering` for other animals; the shapes of birds, chickens, fish, foxes, wolves, bears, deer, horses, cows, pigs, goats, sheep, firs, leaf trees, palms, stumps, cacti, ferns, reeds, water lilies, flowers, sunflowers, pumpkins, mushrooms, tall grass, fields sown, green and ripe, rocks, stones and logs; and makers of an island's land. |
 
 `jacklings stages` lists the JackPacks each stage is built with.
 

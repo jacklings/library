@@ -10,8 +10,8 @@ export const hashed = (x: number, y: number, salt: number): number => {
   return n - Math.floor(n);
 };
 
-/** Layers of cubes on a grid of quarter blocks, from the floor up. `half`: cubes from the middle to the side. `gaps`: how many of the cubes along the sides are left out. */
-export function leaves(layers: { half: number; gaps: number }[]): Part[] {
+/** Layers of cubes on a grid of quarter blocks, from `up` sixteenths over the floor. `half`: cubes from the middle to the side. `gaps`: how many of the cubes along the sides are left out. */
+export function leaves(layers: { half: number; gaps: number }[], up = 0): Part[] {
   return layers.flatMap(({ half, gaps }, k) => {
     const made: Part[] = [];
     for (let i = -half; i < half; i++) for (let j = -half; j < half; j++) {
@@ -22,7 +22,7 @@ export function leaves(layers: { half: number; gaps: number }[]): Part[] {
       const size = (side ? 2.5 : 4) + Math.round(hashed(i, j, k + 20) * 3);
       // Each a little off the grid its own way: cubes that overlap never share a face, which would flicker.
       const off = (salt: number) => hashed(i, j, k + salt) * 0.6;
-      made.push(box([size, size, size], [i * 4 + 1.7 + off(30), k * 4 - 8 + size / 2 + off(40), j * 4 + 1.7 + off(50)], { light }));
+      made.push(box([size, size, size], [i * 4 + 1.7 + off(30), up + k * 4 - 8 + size / 2 + off(40), j * 4 + 1.7 + off(50)], { light }));
     }
     return made;
   });

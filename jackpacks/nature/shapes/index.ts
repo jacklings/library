@@ -19,6 +19,7 @@ import { flowers as flowersShape } from './flowers.ts';
 import { fox as foxShape } from './fox.ts';
 import { goat as goatShape } from './goat.ts';
 import { horse as horseShape } from './horse.ts';
+import { leafTree as leafTreeShape } from './leaf-tree.ts';
 import { log as logShape } from './log.ts';
 import { mushrooms as mushroomsShape } from './mushrooms.ts';
 import { palm as palmShape } from './palm.ts';
@@ -58,6 +59,7 @@ export const flowers = trait.shape('flowers', 'A patch of flowers in four colour
 export const fox = trait.shape('fox', 'A fox.', () => ({ shape: foxShape }));
 export const goat = trait.shape('goat', 'A goat with horns and a beard.', () => ({ shape: goatShape }));
 export const horse = trait.shape('horse', 'A horse, with a dark mane and tail.', () => ({ shape: horseShape }));
+export const leafTree = trait.shape('leaf-tree', 'A whole tree with a round crown of leaves, higher than two blocks.', () => ({ shape: leafTreeShape }));
 export const log = trait.shape('log', 'A log of wood, lying.', () => ({ shape: logShape }));
 export const mushrooms = trait.shape('mushrooms', 'Three mushrooms of different sizes.', () => ({ shape: mushroomsShape }));
 export const palm = trait.shape('palm', 'A whole palm, its trunk bent, its fronds wider than a block.', () => ({ shape: palmShape }));

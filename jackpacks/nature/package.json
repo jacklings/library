@@ -63,6 +63,11 @@
       },
       {
         "kind": "thing",
+        "name": "leaf-tree",
+        "about": "A tree with leaves that only stands there: it bears nothing, and cannot be chopped down."
+      },
+      {
+        "kind": "thing",
         "name": "rabbit",
         "about": "A rabbit: it goes for apples that lie near it and eats them; else it hops about. Who waits wakes as it comes into sight, unless it is quiet."
       },
@@ -205,6 +210,11 @@
         "kind": "shape",
         "name": "horse",
         "about": "A horse, with a dark mane and tail."
+      },
+      {
+        "kind": "shape",
+        "name": "leaf-tree",
+        "about": "A whole tree with a round crown of leaves, higher than two blocks."
       },
       {
         "kind": "shape",
