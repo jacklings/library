@@ -2,8 +2,8 @@
 
 import { box, type Part } from '@jacklings/looks';
 
-export const WOOD = '#8a5a3b', DARK_WOOD = '#5c3f2c', IRON = '#9aa1a8', DARK_IRON = '#3d4249', GOLD = '#d9b24a', WHITE = '#f1eee6', DARK = '#2b3038';
-export const PORCELAIN = '#eef1f2', GLASS = '#bfe0ec', WATER = '#6db7d8', BRICK = '#a9543f', CLAY = '#c06a42', LEAF = '#4f9a48', CLOTH = '#b5472f';
+export const WOOD = '#8a5a3b', IRON = '#9aa1a8', DARK_IRON = '#3d4249', GOLD = '#d9b24a', WHITE = '#f1eee6', DARK = '#2b3038';
+export const PORCELAIN = '#eef1f2', GLASS = '#bfe0ec', WATER = '#6db7d8', BRICK = '#a9543f', CLAY = '#c06a42', LEAF = '#4f9a48', MOSS = '#748553', CLOTH = '#b5472f';
 export const EMBER = '#f59a35', FLAME = '#ffd45a', LIGHT = '#ffe7a3';
 
 /** Four legs on the floor, so far from the middle to the sides and to the front and back. */

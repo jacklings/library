@@ -1,6 +1,6 @@
 {
   "name": "@jacklings/nature",
-  "description": "The things of nature: land and water, trees that bear apples, dry out and burn, bushes with poison berries, and animals that wander about; and makers of an island's land.",
+  "description": "The things of nature: land and water, trees that bear apples, dry out and burn, bushes with poison berries, high wheat and reeds that cover what lies in them, and animals that wander about; and makers of an island's land.",
   "license": "MIT",
   "type": "module",
   "exports": "./index.ts",
@@ -73,6 +73,11 @@
       },
       {
         "kind": "thing",
+        "name": "reeds",
+        "about": "A place of a belt of high reeds: one walks through it, and what lies in it is seen only from one step away."
+      },
+      {
+        "kind": "thing",
         "name": "sand",
         "about": "Sand, as along the sea: it can be dug out."
       },
@@ -80,6 +85,11 @@
         "kind": "thing",
         "name": "sapling",
         "about": "A young tree, grown from an apple: it grows into a tree where it has room."
+      },
+      {
+        "kind": "thing",
+        "name": "sheaf",
+        "about": "A sheaf of cut wheat that only stands there."
       },
       {
         "kind": "thing",
@@ -110,6 +120,11 @@
         "kind": "thing",
         "name": "water",
         "about": "Water: who gets into it drowns; it flows into what is dug out next to it, unless somebody stands in its way, and a block put into it sinks to its floor."
+      },
+      {
+        "kind": "thing",
+        "name": "wheat",
+        "about": "A place of a field of high wheat: one walks through it, and what lies in it is seen only from one step away."
       },
       {
         "kind": "thing",
@@ -248,6 +263,11 @@
       },
       {
         "kind": "shape",
+        "name": "reed-bed",
+        "about": "Wet ground with high reeds on it, thicker as its fact `grown` says, from 0 to 2: a block of ground, one walks through the reeds."
+      },
+      {
+        "kind": "shape",
         "name": "reeds",
         "about": "Reeds with brown heads, for the edge of the water."
       },
@@ -260,6 +280,11 @@
         "kind": "shape",
         "name": "rock",
         "about": "A big rock."
+      },
+      {
+        "kind": "shape",
+        "name": "sheaf",
+        "about": "A sheaf of cut wheat, tied and set up to dry."
       },
       {
         "kind": "shape",
@@ -310,6 +335,11 @@
         "kind": "shape",
         "name": "water-lily",
         "about": "Water lilies, one in blossom, that lie on the water under their block."
+      },
+      {
+        "kind": "shape",
+        "name": "wheat",
+        "about": "Soil with high ripe wheat on it, thicker as its fact `grown` says, from 0 to 2: a block of ground, one walks through the wheat."
       },
       {
         "kind": "shape",

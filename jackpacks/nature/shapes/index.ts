@@ -26,9 +26,11 @@ import { palm as palmShape } from './palm.ts';
 import { pig as pigShape } from './pig.ts';
 import { pumpkin as pumpkinShape } from './pumpkin.ts';
 import { rabbit as rabbitShape } from './rabbit.ts';
+import { reedBed as reedBedShape } from './reed-bed.ts';
 import { reeds as reedsShape } from './reeds.ts';
 import { ripeCrop as ripeCropShape } from './ripe-crop.ts';
 import { rock as rockShape } from './rock.ts';
+import { sheaf as sheafShape } from './sheaf.ts';
 import { sheep as sheepShape } from './sheep.ts';
 import { sown as sownShape } from './sown.ts';
 import { sprout as sproutShape } from './sprout.ts';
@@ -39,6 +41,7 @@ import { tallGrass as tallGrassShape } from './tall-grass.ts';
 import { treetop as treetopShape } from './treetop.ts';
 import { trunk as trunkShape } from './trunk.ts';
 import { waterLily as waterLilyShape } from './water-lily.ts';
+import { wheat as wheatShape } from './wheat.ts';
 import { wolf as wolfShape } from './wolf.ts';
 
 export const apple = trait.shape('apple', 'An apple, with its stalk and a leaf.', () => ({ shape: appleShape }));
@@ -66,9 +69,11 @@ export const palm = trait.shape('palm', 'A whole palm, its trunk bent, its frond
 export const pig = trait.shape('pig', 'A pig with a curly tail.', () => ({ shape: pigShape }));
 export const pumpkin = trait.shape('pumpkin', 'A ribbed pumpkin with its stalk.', () => ({ shape: pumpkinShape }));
 export const rabbit = trait.shape('rabbit', 'A rabbit.', () => ({ shape: rabbitShape }));
+export const reedBed = trait.shape('reed-bed', 'Wet ground with high reeds on it, thicker as its fact `grown` says, from 0 to 2: a block of ground, one walks through the reeds.', () => ({ shape: reedBedShape }));
 export const reeds = trait.shape('reeds', 'Reeds with brown heads, for the edge of the water.', () => ({ shape: reedsShape }));
 export const ripeCrop = trait.shape('ripe-crop', 'A field of ripe crop in rows, its ears full.', () => ({ shape: ripeCropShape }));
 export const rock = trait.shape('rock', 'A big rock.', () => ({ shape: rockShape }));
+export const sheaf = trait.shape('sheaf', 'A sheaf of cut wheat, tied and set up to dry.', () => ({ shape: sheafShape }));
 export const sheep = trait.shape('sheep', 'A sheep.', () => ({ shape: sheepShape }));
 export const sown = trait.shape('sown', 'A sown field: rows of furrows with seeds in them.', () => ({ shape: sownShape }));
 export const sprout = trait.shape('sprout', 'A young tree, a sprout with its first leaves.', () => ({ shape: sproutShape }));
@@ -79,4 +84,5 @@ export const tallGrass = trait.shape('tall-grass', 'Tall grass, blades of differ
 export const treetop = trait.shape('treetop', 'The crown of a tree, of leaves.', () => ({ shape: treetopShape }));
 export const trunk = trait.shape('trunk', 'The trunk of a tree.', () => ({ shape: trunkShape }));
 export const waterLily = trait.shape('water-lily', 'Water lilies, one in blossom, that lie on the water under their block.', () => ({ shape: waterLilyShape }));
+export const wheat = trait.shape('wheat', 'Soil with high ripe wheat on it, thicker as its fact `grown` says, from 0 to 2: a block of ground, one walks through the wheat.', () => ({ shape: wheatShape }));
 export const wolf = trait.shape('wolf', 'A wolf, its tail bushy.', () => ({ shape: wolfShape }));

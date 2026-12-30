@@ -3,7 +3,7 @@
 // drawn from the front; below them what the maps cannot say. The rest of it is as sight in words says it.
 
 import { BLOCK, CREATURE, cellOf, trait, type Body, type Cell, type Stage } from '@jacklings/stage';
-import { forgets, grouped, lookedAt, news, notices, surroundings, type Seeing, type Seen } from './sight.ts';
+import { forgets, grouped, lookedAt, news, notices, passes, seenAt, surroundings, type Seeing, type Seen } from './sight.ts';
 
 const same = (a: Cell, b: Cell) => a[0] === b[0] && a[1] === b[1];
 
@@ -38,7 +38,7 @@ function axes(located: boolean, from: Cell, cell: Cell): [column: string, row: s
 }
 
 /** Of a cell, all it holds is on the map: at most one thing lying, nothing noticed. */
-const plain = (stage: Stage, me: Body, cell: Cell): boolean => stage.lying(cell).length <= 1 && !notices(stage, me, cell, false).length;
+const plain = (stage: Stage, me: Body, cell: Cell): boolean => seenAt(stage, me, cell).lying.length <= 1 && !notices(stage, me, cell, false).length;
 
 function drawn(stage: Stage, me: Body, reach: number, located: boolean): string {
   const [x, y] = me.cell, letters = lettersOf(stage), meant = new Map<string, string>(), rows: string[][] = [];
@@ -48,10 +48,9 @@ function drawn(stage: Stage, me: Body, reach: number, located: boolean): string 
   for (let cy = y + reach; cy >= y - reach; cy--) {
     const row: string[] = [];
     for (let cx = x - reach; cx <= x + reach; cx++) {
-      const cell: Cell = [cx, cy], top = stage.column(cell).at(-1), lying = stage.lying(cell).at(-1), there = stage.bodiesIn(cell).find(body => body !== me);
-      if (!stage.sees(me, cell) || !top) { row.push(''); continue; }
-      const block = stage.block([cx, cy, top[0]])!;
-      let shown = String(stage.height(cell)) + letter(top[1], stage.called(top[1]));
+      const cell: Cell = [cx, cy], seen = seenAt(stage, me, cell), block = seen.blocks.at(-1), lying = seen.lying.at(-1), there = stage.bodiesIn(cell).find(body => body !== me);
+      if (!stage.sees(me, cell) || !block) { row.push(''); continue; }
+      let shown = String(seen.height) + letter(block.kind, stage.called(block));
       if (lying) shown += letter(lying.kind, stage.called(lying));
       if (there) shown += there.what === CREATURE ? letter(there.kind, stage.called(there)) : (meant.set('@', 'somebody'), '@');
       shown += mark(stage.called(block), me.names.of(block));
@@ -80,9 +79,9 @@ function front(stage: Stage, me: Body, reach: number): string | undefined {
   const [x, y] = me.cell, feet = me.at[2], across = Array.from({ length: 2 * reach + 1 }, (_, at) => at - reach);
   const lines = across.map(side => Array.from({ length: reach }, (_, at): Cell => [x + way.ahead[0] * (at + 1) + way.right[0] * side, y + way.ahead[1] * (at + 1) + way.right[1] * side]));
   const seen = lines.flat().filter(cell => stage.sees(me, cell));
-  const high = Math.max(...seen.map(cell => stage.height(cell)), ...seen.flatMap(cell => stage.bodiesIn(cell).map(body => body.at[2] + body.tall)));
+  const high = Math.max(...seen.map(cell => seenAt(stage, me, cell).height), ...seen.flatMap(cell => stage.bodiesIn(cell).map(body => body.at[2] + body.tall)));
   const there = (cell: Cell, z: number): string | undefined => {
-    const block = stage.block([cell[0], cell[1], z]), body = stage.bodiesIn(cell).find(one => one.at[2] <= z && z < one.at[2] + one.tall);
+    const block = seenAt(stage, me, cell).blocks.find(({ at }) => at![2] === z), body = stage.bodiesIn(cell).find(one => one.at[2] <= z && z < one.at[2] + one.tall);
     if (block) return meant.set(letters[block.kind]!, stage.called(block)), letters[block.kind]!;
     if (!body) return undefined;
     if (body.what === CREATURE) return meant.set(letters[body.kind]!, stage.called(body)), letters[body.kind]!;
@@ -116,5 +115,6 @@ export const map = trait.sight('map', 'Sight drawn as a small map from above, wi
     return surroundings(stage, me, of === undefined, written(stage, me, stage.option(located)));
   },
   news,
+  passes,
   jackling: { look: { ring: 'sees' }, on: forgets },
 }));

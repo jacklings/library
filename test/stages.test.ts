@@ -155,7 +155,7 @@ test('a stage elsewhere wears each shape of home, and a fence has rails towards 
   mkdirSync(join(folder, 'home'));
   writeFileSync(join(folder, 'home', 'stage.ts'), `import { BLOCK, defineStage, trait, wait } from '@jacklings/stage';
 import * as home from '@jacklings/home';
-const worn = Object.entries(home).filter(([, one]) => one.kind === 'shape').map(([name, shape]) => trait.thing(name, 'A ' + name + '.', () => ({ what: BLOCK, look: { shape: shape() } })));
+const worn = Object.entries(home).map(([name, shape]) => trait.thing(name, 'A ' + name + '.', () => ({ what: BLOCK, look: { shape: shape() } })));
 export default defineStage({
   title: 'Home', about: 'Home.', teaser: 'Every shape of home.', rules: [], ends: 'Never.', minutes: { usual: 1, least: 1 }, settings: {},
   things: worn.map(one => one()), phases: () => [{ kind: 'play', most: 60, verbs: [wait()] }],
@@ -164,7 +164,7 @@ export default defineStage({
   const building = await built({ folder: join(folder, 'home'), id: 'mia/home' });
   const shapes = building.manifest.traits.filter(one => one.pack === '@jacklings/home').map(one => `${one.kind} ${one.name}`);
   assert.deepEqual(shapes, ['armchair', 'bathtub', 'bed', 'bench', 'bucket', 'chair', 'chest', 'clock', 'door', 'fence', 'fireplace', 'hammer', 'key', 'lamp', 'mirror', 'potted-plant', 'rug', 'shelf', 'sink', 'sofa',
-                            'stool', 'stove', 'table', 'toilet', 'wardrobe', 'window'].map(name => `shape ${name}`));
+                            'stone-wall', 'stool', 'stove', 'table', 'toilet', 'wardrobe', 'window'].map(name => `shape ${name}`));
   const stage = loaded(building).stage!;
   const fence = Object.values(stage.looks(usual(stage.settings)).shapes).find(shape => shape.parts.some(part => part.when && 'beside' in part.when))!;
   assert.deepEqual(fence.parts.flatMap(part => (part.when && 'beside' in part.when ? [part.when.beside] : [])).sort(), ['east', 'east', 'north', 'north', 'south', 'south', 'west', 'west']);

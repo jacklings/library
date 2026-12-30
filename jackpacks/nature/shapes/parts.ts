@@ -2,7 +2,7 @@
 
 import { box, type Gives, type Part, type Triple } from '@jacklings/looks';
 
-export const WOOD = '#8a5a3b', DARK_WOOD = '#6b4a2e', FLAME = '#ffd45a', DARK = '#2b3038', WHITE = '#f1eee6', PINK = '#e9a3a3', HORN = '#d9c9a3', BEAK = '#e89a2c', CUT = '#c79c6a';
+export const WOOD = '#8a5a3b', DARK_WOOD = '#6b4a2e', FLAME = '#ffd45a', DARK = '#2b3038', WHITE = '#f1eee6', PINK = '#e9a3a3', HORN = '#d9c9a3', BEAK = '#e89a2c', CUT = '#c79c6a', SOIL = '#8a6b3f', MUD = '#6d6a48', STRAW = '#d3a640', EAR = '#e9bf55';
 
 /** A number in [0, 1) that is a cell's own; `salt` gives another for each use. */
 export const hashed = (x: number, y: number, salt: number): number => {
@@ -44,6 +44,9 @@ export function field(plant: (x: number, z: number, at: number) => Part[]): Part
     ...rows.flatMap(z => [-5, -2.5, 0, 2.5, 5].flatMap((x, at) => plant(x, z, at))),
   ];
 }
+
+/** When a stalk stands: most always, the others where it grows thicker, as the thing's fact `grown` says, from 0 to 2. `share`: which one it is, in [0, 1). */
+export const lush = (share: number): Partial<Part> => (share < 0.6 ? {} : { when: { is: 'grown', least: share < 0.8 ? 1 : 2 } });
 
 /** `from`: sixteenths over the middle. */
 export const smoke = (from: number): Gives => ({ gives: 'smoke', from: [0, from, 0], many: 3 });

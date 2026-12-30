@@ -6,3 +6,7 @@ import * as shapes from './shapes/index.ts';
 export const leafTree: Maker<ThingTrait, []> = trait.thing('leaf-tree', 'A tree with leaves that only stands there: it bears nothing, and cannot be chopped down.', () => ({
   what: BLOCK, called: 'tree', fixed: true, soft: true, look: { shape: shapes.leafTree(), colour: '#4b8a3a' },
 }));
+
+export const sheaf: Maker<ThingTrait, []> = trait.thing('sheaf', 'A sheaf of cut wheat that only stands there.', () => ({
+  what: BLOCK, called: 'sheaf of wheat', fixed: true, soft: true, look: { shape: shapes.sheaf(), colour: '#d3a640' },
+}));
