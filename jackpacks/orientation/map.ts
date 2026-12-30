@@ -3,7 +3,7 @@
 // drawn from the front; below them what the maps cannot say. The rest of it is as sight in words says it.
 
 import { BLOCK, CREATURE, GROWTH, cellOf, trait, type Body, type Cell, type Stage } from '@jacklings/stage';
-import { forgets, grouped, lookedAt, news, notices, passes, seenAt, surroundings, type Seeing, type Seen } from './sight.ts';
+import { forgets, grouped, lookedAt, news, notices, passes, seenAt, surroundings, witnessed, type Seeing, type Seen } from './sight.ts';
 
 const same = (a: Cell, b: Cell) => a[0] === b[0] && a[1] === b[1];
 
@@ -117,4 +117,5 @@ export const map = trait.sight('map', 'Sight drawn as a small map from above, wi
   news,
   passes,
   jackling: { look: { ring: 'sees' }, on: forgets },
+  stage: { on: { perished: witnessed } },
 }));

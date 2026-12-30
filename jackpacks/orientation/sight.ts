@@ -2,7 +2,7 @@
 // there and what it notices, a single place looked at closely, and what is new in sight since it was
 // told last. The map draws the same as a map.
 
-import { JACKLING, cellKey, cellOf, trait, type Body, type Cell, type Handle, type Option, type Stage } from '@jacklings/stage';
+import { JACKLING, cellKey, cellOf, trait, type Body, type Cell, type Event, type Handle, type Option, type Perished, type Stage } from '@jacklings/stage';
 
 /** More places alike than are worth listing. */
 const MANY = 4;
@@ -106,6 +106,34 @@ const found = new WeakMap<Body, Map<string, string>>();
 /** and what it passed there since, and is not told yet. */
 const passed = new WeakMap<Body, Map<string, string>>();
 
+/** Something that went for what it lost: what it was seen as, where, and up to which level it stood. */
+interface Gone { called: string; cell: Cell; top: number; lost: string; quiet: boolean }
+
+/** What went in its sight, and it is not told yet. */
+const missed = new WeakMap<Body, Gone[]>();
+
+/** What stood on another that went, or in it, is one with it: seen as its topmost, gone for what its lowest lost. */
+function wholes(stage: Stage, perished: readonly Perished[]): Gone[] {
+  const all: Gone[] = [];
+  for (const { thing, lost } of [...perished].sort((a, b) => a.thing.at![2] - b.thing.at![2])) {
+    const [x, y, top] = thing.at!, cell: Cell = [x, y], seenAs = { called: stage.called(thing), top, quiet: !!stage.thingOf(thing)?.quiet };
+    const under = all.find(one => same(one.cell, cell) && top - one.top <= 1);
+    if (under) Object.assign(under, seenAs);
+    else all.push({ ...seenAs, cell, lost });
+  }
+  return all;
+}
+
+const goneSaid = (stage: Stage, me: Body, { called, cell, lost }: Gone): string => `The ${called} at ${stage.said(me, cell)} lost ${lost} and is gone.`;
+const missing = (stage: Stage, me: Body): string[] => (missed.get(me) ?? []).map(gone => goneSaid(stage, me, gone));
+
+/** Who sees something go for what it lost is told with what is new in its sight; whose act it was, with its answer. */
+export const witnessed: Event = (stage, { perished = [], by }) => {
+  const all = wholes(stage, perished), seenBy = (me: Body) => all.filter(({ cell, top }) => stage.sees(me, cell) && (near(me, cell) || !coveredIn(stage, cell).includes(Math.floor(top))));
+  for (const body of stage.present()) if (body !== by && sawLast.has(body)) missed.set(body, [...missed.get(body) ?? [], ...seenBy(body)]);
+  return by?.alive ? seenBy(by).map(gone => goneSaid(stage, by, gone)).join(' ') : undefined;
+};
+
 const mapOf = (of: WeakMap<Body, Map<string, string>>, me: Body): Map<string, string> => of.get(me) ?? of.set(me, new Map()).get(me)!;
 
 /** How a cell that covers looks from afar; none, if it does not cover. */
@@ -152,6 +180,7 @@ export function grouped(stage: Stage, me: Body, cells: [string, string][], all =
 function told(stage: Stage, me: Body, now: Seen): void {
   for (const [cell, text] of passed.get(me) ?? []) knows(stage, me, cell, text);
   passed.delete(me);
+  missed.delete(me);
   for (const cell of now.covering.keys()) if (near(me, cellOf(cell))) knows(stage, me, cell, now.cells.get(cell)!);
   sawLast.set(me, now);
 }
@@ -167,16 +196,17 @@ function glimpse(stage: Stage, me: Body, keep: boolean): string[] {
   /** A cell that covers: from afar, only its growth is news; from near, what is not as it knows it. */
   const knew = (cell: string): string | undefined => (now.covering.has(cell) && near(me, cellOf(cell)) ? found.get(me)?.get(cell) : undefined) ?? before?.covering.get(cell) ?? before?.cells.get(cell);
   const fresh = [...now.cells].filter(([cell, text]) => knew(cell) !== text);
-  const lines = [...(fresh.length ? [`New in sight: ${grouped(stage, me, fresh)}.`] : []), ...onItsWay(stage, me), ...now.beings.filter(line => !before?.beings.includes(line))];
+  const lines = [...missing(stage, me), ...(fresh.length ? [`New in sight: ${grouped(stage, me, fresh)}.`] : []), ...onItsWay(stage, me), ...now.beings.filter(line => !before?.beings.includes(line))];
   if (keep) told(stage, me, now);
   return lines;
 }
 
-/** What is new wakes it: anything but somebody moving in its sight, or one that is quiet. */
+/** What is new wakes it: anything but somebody moving in its sight, or what is quiet. */
 function startles(stage: Stage, me: Body, lines: string[]): boolean {
   const before = sawLast.get(me), now = around(stage, me);
   const moved = now.beings.filter(line => !before?.beings.includes(line));
-  return lines.length > moved.length || [...now.waking].some(id => !before?.waking.has(id));
+  const quiet = (missed.get(me) ?? []).filter(gone => gone.quiet);
+  return lines.length > moved.length + quiet.length || [...now.waking].some(id => !before?.waking.has(id));
 }
 
 /** What changed in sight of one that saw before. */
@@ -189,12 +219,13 @@ export function news(stage: Stage, me: Body, keep: boolean): { told: string; sta
 
 /** All it sees, said: where it is and what it carries, then `seen` as the sight writes it, then who is there. */
 export function surroundings(stage: Stage, me: Body, hand: boolean, written: (seen: Seen) => string[]): string {
-  const seen = around(stage, me), way = onItsWay(stage, me);
+  const seen = around(stage, me), gone = missing(stage, me), way = onItsWay(stage, me);
   told(stage, me, seen);
   return [
     [stage.where(me) + seen.feet, noticed(stage, me, me, true)].filter(Boolean).join(' '),
     ...(hand ? [`You carry: ${me.hand ? `${stage.a(me.hand)}${calledBy(me, me.hand)}` : 'nothing'}.`] : []),
     ...written(seen),
+    ...gone,
     ...way,
     ...seen.beings,
   ].join('\n');
@@ -204,7 +235,7 @@ export function surroundings(stage: Stage, me: Body, hand: boolean, written: (se
 export const sinceLast = (stage: Stage, me: Body): string => `${stage.where(me)}${atFeet(stage, me)}\n${glimpse(stage, me, true).join('\n') || 'Nothing new in sight.'}`;
 
 /** Only a jackling that comes back sees anew: what it saw before it went is forgotten. */
-export const forgets = { appears: (_stage: Stage, { thing }: { thing: Body }) => void (thing.what === JACKLING && [sawLast, found, passed].forEach(one => one.delete(thing))) };
+export const forgets = { appears: (_stage: Stage, { thing }: { thing: Body }) => void (thing.what === JACKLING && [sawLast, found, passed, missed].forEach(one => one.delete(thing))) };
 
 /** `located`: places are told by where they are on the map. */
 export interface Seeing { located?: Option<boolean> }
@@ -219,4 +250,5 @@ export const sight = trait.sight('sight', 'Sight in words: every place around a 
   news,
   passes,
   jackling: { look: { ring: 'sees' }, on: forgets },
+  stage: { on: { perished: witnessed } },
 }));

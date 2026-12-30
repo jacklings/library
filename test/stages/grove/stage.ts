@@ -1,6 +1,7 @@
 // A tree, a bush and wheat on soil, with a pond and a slab of stone, for the tests of what lives off ground and water.
 
 import { defineStage, trait, wait, type Place, type Stage } from '@jacklings/stage';
+import { look, sight } from '@jacklings/orientation';
 import { bush, grow, sand, soil, stone, tree, water, wheat } from '@jacklings/nature';
 
 const POND: Place = [-6, 0, -1];
@@ -19,15 +20,16 @@ const does = (name: string, act: (stage: Stage) => unknown) => trait.verb(name, 
 export default defineStage({
   title: 'Grove', about: 'A tree.', teaser: 'Will it live?', rules: [], ends: 'It ends when its time is up.',
   things: [water(), stone(), soil(), sand(), tree({ thirst: true }), bush(), wheat({ thirst: true })],
+  sight: sight(),
   minutes: { usual: 60, least: 1 }, settings: {},
-  roles: { one: { title: 'One', least: 1, most: 1, brief: 'Watch.' } },
+  roles: { one: { title: 'One', least: 1, most: 2, brief: 'Watch.' } },
   phases: () => [{ kind: 'play', most: 3600, verbs: [
     does('fill', stage => stage.place('water', POND)),
     does('drain', stage => stage.place('stone', POND)),
     does('undermine', stage => [[0, 0], [1, 2], [2, 2]].forEach(([x, y]) => stage.remove(stage.block([x!, y!, -1])!))),
     does('plant', stage => grow(stage, [4, 0, 0])),
     does('plantInSand', stage => grow(stage, [4, 2, 0])),
-    wait(),
+    look(), wait(),
   ] }],
   on: {
     appears(stage) {
@@ -39,7 +41,7 @@ export default defineStage({
       grow(stage, [-3, 0, 0]);
       stage.place('bush', [1, 2, 0]);
       stage.place('wheat', [2, 2, 0]);
-      stage.jacklings.forEach(one => one.enter([0, -5]));
+      stage.jacklings.forEach((one, at) => one.enter([0, at ? -2 : -5]));
     },
   },
 });
