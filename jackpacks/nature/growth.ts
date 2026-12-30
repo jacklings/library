@@ -5,7 +5,7 @@ import * as shapes from './shapes/index.ts';
 
 /** Each place a little thicker or thinner than the next. */
 const growth = (called: string, shape: ShapeTrait): ThingDefinition => ({
-  what: GROWTH, called, covers: true, needs: { below: 'fertile' }, look: { shape },
+  what: GROWTH, called, covers: true, needs: { fertile: 'below' }, look: { shape },
   on: { appears: (stage, { thing }) => thing.set({ grown: stage.random(0, 3) }) },
 });
 
