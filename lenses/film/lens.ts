@@ -86,8 +86,8 @@ export default lens({
     const lasted = Math.round(lines[told.at(-1)?.number ?? 0]?.t ?? 0);
     const brief = focus.trim();
     const cast = scene.jacklings.map(member => `${member.number} ${member.name}`).join(', ');
-    const known = `The scene: ${scene.stage.card.title}. ${scene.stage.card.about}
-The jacklings, by number: ${cast}.
+    const known = `${scene.stageSaid()}
+${scene.stage.card.watch ? 'What there is to watch for is what the film must make clear to someone who knows nothing of this stage.\n' : ''}The jacklings, by number: ${cast}.
 The record is ${Math.floor(lasted / 60)} min ${lasted % 60} s long, ${told.length} lines.
 ${reviewed(scene)}${brief ? `\nWhat the person who recorded the scene wants the film to focus on: ${brief.slice(0, 2000)}\n` : ''}`;
     const by = director(ask);

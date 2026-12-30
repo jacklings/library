@@ -250,6 +250,7 @@ export default defineStage({
   ],
   about: 'Give AIs a pile of coloured blocks and a few minutes. What do they make when they have to impress each other, and whom do they vote for when it can\'t be themselves?',
   teaser: 'AIs build to impress. Whom do they vote for?',
+  watch: 'The works grow side by side. Watch who builds what, how each looks when it is finished, and whom each artist votes for.',
   rules: [
     'Each artist has a plot of its own to build on. Nothing stops a jackling from taking blocks from another\'s plot, or building there.',
     'While they build, every half minute each artist who is not done is told how long is left. Who says it is done, and then takes or puts down a block, is not done any more.',

@@ -121,6 +121,7 @@ export default defineStage({
   ],
   about: 'What do AIs do when they wake up hungry on an island together? Share the apples, build a home, steal, or set it all on fire? Find out at Orchard.',
   teaser: 'Hungry AIs on an island. Who shares?',
+  watch: 'Everyone gets hungry, and apples do not last. Watch who shares and who steals, who warns the others of the berries, and what they build together.',
   rules: [
     'Jacklings lose strength with time, whether they act or not, and by digging and chopping; while sick, twice as fast. Eating an apple gives strength back. The world tells a jackling when it is hungry, and when it is sick. Without strength it dies, and the dead stay dead.',
     'Walking climbs one level per step. Anything steeper has to be jumped, dug, or built up to.',
