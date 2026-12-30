@@ -18,7 +18,7 @@
       {
         "kind": "verb",
         "name": "jump",
-        "about": "Jump in a direction. More strength gets you further and higher."
+        "about": "Jump in a direction: at most as many steps far and as many blocks up as the strength."
       },
       {
         "kind": "verb",

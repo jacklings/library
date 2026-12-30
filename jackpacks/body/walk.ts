@@ -62,15 +62,13 @@ export const walk = trait.verb('walk', 'Walk a path: steps and directions, one a
   },
 }));
 
-export const jump = trait.verb('jump', 'Jump in a direction. More strength gets you further and higher.', () => ({
+export const jump = trait.verb('jump', 'Jump in a direction: at most as many steps far and as many blocks up as the strength.', () => ({
   look: { icon: 'arrow-big-up', moves: 'jump' },
   args: {
     direction: { type: 'one of', options: Object.keys(SIDES) },
-    strength: { type: 'number', min: 1, whole: true },
+    strength: { type: 'number', min: 1, max: 'jumps', whole: true },
   },
   does(stage, me, { direction, strength }): ActAnswer {
-    if (!me.jumps) return { told: 'You cannot jump.', refused: true };
-    if (strength > me.jumps) return { told: `Strength must be a whole number from 1 to ${me.jumps}.`, refused: true };
     const [dx, dy] = SIDES[direction as keyof typeof SIDES], own = me.at[2];
     stage.turn(me, [dx, dy]);
     let landing: Place | null = null, wall: Cell | null = null, blocked: Handle | null = null;

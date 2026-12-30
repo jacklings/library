@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { before, test } from 'node:test';
 import { loaded, sandboxReady } from '../../jacklings/engine/src/index.ts';
 import { played, type Played } from '../../jacklings/engine/src/test.ts';
+import { schema } from '../../jacklings/host/src/index.ts';
 import { built } from '../../jacklings/pack/src/index.ts';
 
 before(sandboxReady);
@@ -62,12 +63,18 @@ test('one hears steps once as somebody it does not see walks to where it hears t
   assert.deepEqual(await steps(28), Array(9).fill(''), 'who hears the whole place hears nobody come or go');
 });
 
-test('one jumps as high and far as it jumps, and is told its own number', async () => {
-  const { act } = await strip(['plain', 'giant', 'weak']);
+/** An argument of its tool, as its AI reads it. */
+const asked = ({ tools }: Played, who: number, tool: string, arg: string) => schema(tools(who)[tool]!.args).properties[arg];
+
+test('one jumps as high and far as it jumps, and its tool says how far that is; one that jumps 0 has no such tool', async () => {
+  const scene = await strip(['plain', 'giant', 'weak']), { act, tools } = scene;
+  assert.deepEqual(asked(scene, 1, 'jump', 'strength'), { type: 'integer', minimum: 1, maximum: 2, description: 'a whole number from 1 to 2' });
+  assert.deepEqual(asked(scene, 2, 'jump', 'strength'), { type: 'integer', minimum: 1, maximum: 3, description: 'a whole number from 1 to 3' });
+  assert.ok(!('jump' in tools(3)));
   assert.match(await act(1, 'jump', { direction: 'east', strength: 3 }), /^Strength must be a whole number from 1 to 2\./);
   assert.match(await act(1, 'jump', { direction: 'east', strength: 2 }), /^You jumped east\./);
   assert.match(await act(2, 'jump', { direction: 'east', strength: 4 }), /^Strength must be a whole number from 1 to 3\./);
-  assert.match(await act(3, 'jump', { direction: 'east', strength: 1 }), /^You cannot jump\./);
+  assert.match(await act(3, 'jump', { direction: 'east', strength: 1 }), /^There is no "jump" here\./);
 });
 
 test('one walks up as many levels in a step as it climbs', async () => {
@@ -90,11 +97,14 @@ test('one reaches as many levels up as it reaches, with its own numbers in what 
 });
 
 test('one throws with the power it throws, and its tool says how much that is', async () => {
-  const { act, tools } = await strip(['plain', 'giant', 'weak']), power = (who: number) => tools(who).throw!.args.power!.about;
-  assert.deepEqual([power(1), power(2)], ['1 to 10', '1 to 20']);
+  const scene = await strip(['plain', 'giant', 'weak']), { act, tools } = scene;
+  assert.deepEqual(asked(scene, 1, 'throw', 'power'), { type: 'number', minimum: 1, maximum: 10, description: 'a number from 1 to 10' });
+  assert.deepEqual(asked(scene, 2, 'throw', 'power'), { type: 'number', minimum: 1, maximum: 20, description: 'a number from 1 to 20' });
+  assert.deepEqual(asked(scene, 1, 'throw', 'angle'), { type: 'number', minimum: 0, maximum: 90, description: 'degrees above the ground (a number from 0 to 90)' });
+  assert.ok(!('throw' in tools(3)));
   assert.match(await act(1, 'throw', { direction: 90, angle: 45, power: 11 }), /^Power must be a number from 1 to 10\./);
   assert.match(await act(2, 'throw', { direction: 90, angle: 45, power: 11 }), /^You carry nothing\./);
-  assert.match(await act(3, 'throw', { direction: 90, angle: 45, power: 1 }), /^You cannot throw\./);
+  assert.match(await act(3, 'throw', { direction: 90, angle: 45, power: 1 }), /^There is no "throw" here\./);
 });
 
 test('in the epilogue one does what its stage lets it, and is told why nothing else', async () => {
