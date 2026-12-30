@@ -30,16 +30,17 @@ const PARTS = 8, SEEN = 2;
 const SAND = '#e3b95b', WOODEN = '#6b4a2e', THIN = 0.8;
 const wide = (part: number): number => 1.5 + part * 0.85;
 
-export const hourglassShape = trait.shape('hourglass', 'An hourglass on a foot with its time in digits: as much sand is above as the thing\'s fact "sand" says, from 8 to 0, and below as "fallen" says; it runs while "runs" is set.', () => ({
+export const hourglassShape = trait.shape('hourglass', 'An hourglass under a block that shows its time in digits on all four sides: as much sand is above as the thing\'s fact "sand" says, from 8 to 0, and below as "fallen" says; it runs while "runs" is set.', () => ({
   shape: shape([
-    box([15, 8, 6], [0, -4, 0], { shows: 'clock' }),
-    ...[0.6, 15.8].map(y => box([11, 1.2, 11], [0, y, 0], { colour: WOODEN })),
-    ...[-4.6, 4.6].flatMap(x => [-4.6, 4.6].map(z => box([1, 14, 1], [x, 8.2, z], { colour: WOODEN }))),
+    box([16, 8, 16], [0, 14.2, 0], { shows: 'clock' }),
+    box([16, 3, 16], [0, -6.5, 0]),
+    box([12, 1.2, 12], [0, -4.4, 0], { colour: WOODEN }),
+    ...[-5, 5].flatMap(x => [-5, 5].map(z => box([1.2, 14, 1.2], [x, 3.2, z], { colour: WOODEN }))),
     ...Array.from({ length: PARTS }, (_, at) => at + 1).flatMap(part => [
-      box([wide(part), THIN, wide(part)], [0, 8.4 + part * THIN, 0], { colour: SAND, round: 0.1, when: { is: 'sand', least: part } }),
-      box([wide(PARTS + 1 - part), THIN, wide(PARTS + 1 - part)], [0, 0.8 + part * THIN, 0], { colour: SAND, round: 0.1, when: { is: 'fallen', least: part } }),
+      box([wide(part), THIN, wide(part)], [0, 3.2 + part * THIN, 0], { colour: SAND, round: 0.1, when: { is: 'sand', least: part } }),
+      box([wide(PARTS + 1 - part), THIN, wide(PARTS + 1 - part)], [0, part * THIN - 4.2, 0], { colour: SAND, round: 0.1, when: { is: 'fallen', least: part } }),
     ]),
-    box([0.6, 7.6, 0.6], [0, 5, 0], { colour: SAND, round: 0.1, when: { is: 'runs' } }),
+    box([0.6, 7.6, 0.6], [0, 0, 0], { colour: SAND, round: 0.1, when: { is: 'runs' } }),
   ]),
 }));
 
