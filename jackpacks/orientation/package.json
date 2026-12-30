@@ -1,6 +1,6 @@
 {
   "name": "@jacklings/orientation",
-  "description": "How a jackling finds its way: what it sees, in words or as a map, looking around or closely, its watch, and a clock on a post that shows the time left.",
+  "description": "How a jackling finds its way: what it sees, in words or as a map, looking around or closely, its watch, and a clock and an hourglass that show the time left.",
   "license": "MIT",
   "type": "module",
   "exports": "./index.ts",
@@ -27,9 +27,19 @@
         "about": "A clock on a post that shows the time left; options: phase, the one whose time it shows (play), format, how it shows it (m:s), and reads, what it tells who looks at it closely (the time left)."
       },
       {
+        "kind": "thing",
+        "name": "hourglass",
+        "about": "An hourglass whose sand runs out with the time of a phase, and stands still while that phase waits; options: phase, the one whose time it shows (play), format, how its digits show it (m:s), and reads, what it tells who looks at it closely (the time left)."
+      },
+      {
         "kind": "shape",
         "name": "clock-face",
         "about": "A clock face on a post."
+      },
+      {
+        "kind": "shape",
+        "name": "hourglass",
+        "about": "An hourglass on a foot with its time in digits: as much sand is above as the thing's fact \"sand\" says, from 8 to 0, and below as \"fallen\" says; it runs while \"runs\" is set."
       },
       {
         "kind": "shape",
