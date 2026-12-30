@@ -94,7 +94,7 @@ test('one walks up as many levels in a step as it climbs', async () => {
 
 test('one reaches as many levels up as it reaches, with its own numbers in what refuses it', async () => {
   const plain = await strip(['plain']), giant = await strip(['giant']), top = { what: 'brick', where: '1 north' };
-  assert.match(await plain.act(1, 'take', { ...top, height: 5 }), /out of your reach: standing 0 high, you reach from -1 to 4\./);
+  assert.match(await plain.act(1, 'take', { ...top, height: 5 }), /out of your reach: standing 0 high, you reach from -1 to 3\./);
   assert.match(await giant.act(1, 'take', { ...top, height: 5 }), /^You took a brick\./);
   for (const [{ act }, high] of [[plain, 3], [giant, 5]] as const) {
     await act(1, 'take', { what: 'brick', where: '1 west' });
@@ -106,16 +106,19 @@ test('what it does to things says how far one reaches, sideways and up and down,
   const scene = await strip(['plain', 'giant']), top = { what: 'brick', where: '1 north' };
   const says = (who: number, tool: string, arg: string) => String((asked(scene, who, tool, arg) as { description: string }).description);
   for (const tool of ['take', 'put']) assert.match(says(1, tool, 'where'), /: you reach where you stand and one step north, east, south or west of it$/);
-  assert.match(says(1, 'take', 'height'), /You reach a thing from 2 below your feet to 2 above them, a block from 1 below to 4 above$/);
-  assert.match(says(2, 'take', 'height'), /You reach a thing from 4 below your feet to 4 above them, a block from 3 below to 6 above$/);
+  assert.match(says(1, 'take', 'height'), /You reach a block from 1 below your feet to 3 above them, a thing from 2 below to 2 above$/);
+  assert.match(says(2, 'take', 'height'), /You reach a block from 3 below your feet to 5 above them, a thing from 4 below to 4 above$/);
   assert.match(says(1, 'put', 'height'), /from 1 below your feet to 3 above them\. .* up to 2 below or above your feet$/);
   assert.match(says(2, 'put', 'height'), /from 3 below your feet to 5 above them\. .* up to 4 below or above your feet$/);
   const { act } = await strip(['plain']);
   await act(1, 'take', { ...top, height: 1 });
   await act(1, 'put', { where: '1 west' });
-  assert.match(await act(1, 'take', { ...top, height: 4 }), /^You took a brick\./);
-  assert.match(await act(1, 'put', { where: '1 east', height: 4 }), /^A block 4 high is out of your reach/);
-  assert.match(await act(1, 'put', { where: '1 north', height: 3 }), /^There is a brick already/);
+  const refused = /4 high.* is out of your reach: standing 0 high, you reach from -1 to 3\./;
+  assert.match(await act(1, 'take', { ...top, height: 4 }), refused, 'a block is taken from no higher than one is put');
+  await act(1, 'take', { ...top, height: 1 });
+  assert.match(await act(1, 'put', { where: '1 north', height: 4 }), refused);
+  assert.match(await act(1, 'put', { where: '1 east' }), /^You put the block down/);
+  assert.match(await act(1, 'take', { ...top, height: 3 }), /^You took a brick\./);
 });
 
 test('what is said is said whole, however long', async () => {

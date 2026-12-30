@@ -1,7 +1,7 @@
 // What hands do: take, put down and give. A taken block leaves its place and is in the hand, and a
 // block again where it is put.
 
-import { BLOCK, ITEM, JACKLING, POSITION, REACH, isBody, trait, type ActAnswer, type Body, type Place, type Stage } from '@jacklings/stage';
+import { BLOCK, BLOCK_REACH, ITEM, JACKLING, POSITION, REACH, inReach, isBody, reachSaid, trait, type ActAnswer, type Body, type Place, type Stage } from '@jacklings/stage';
 import { rested, roomFor } from './rest.ts';
 
 const refuse = (told: string): ActAnswer => ({ told, refused: true });
@@ -41,7 +41,7 @@ function putDown(stage: Stage, me: Body, where: string, height: number | undefin
   if (mine && height === undefined && !roomFor(stage, me, [x, y, feet + 1])) return refuse('There is no room over your head to step up on it.');
   if (height !== undefined) {
     const taken = stage.bodyAt([x, y, from]);
-    if (Math.abs(from - feet) > me.reaches) return refuse(`A block ${from + 1} high is out of your reach: standing ${feet} high, you reach from ${feet - me.reaches + 1} to ${feet + me.reaches + 1}.`);
+    if (!inReach(me, from)) return refuse(`A block ${from + 1} high is out of your reach: ${reachSaid(me, true)}.`);
     if (!stage.open([x, y, from])) return refuse(`There is ${stage.a(stage.block([x, y, from])!)} already, ${from + 1} high at ${stage.said(me, cell)}.`);
     if (taken) return refuse(taken === me ? 'You are there yourself.' : `${stage.who(me, taken)} stands there.`);
   }
@@ -56,7 +56,7 @@ export const put = trait.verb('put', 'Put down what you carry. A block can be pu
   look: { icon: 'arrow-down-to-dot' },
   args: {
     where: { type: 'text', about: `a position like ${POSITION}, or "here", or a name you gave a place or a thing there: ${REACH}` },
-    height: { type: 'number', whole: true, optional: true, about: 'for a block: how high the place is to be with it, from {reaches - 1} below your feet to {reaches + 1} above them. Left out: it goes on top of what is there, up to {reaches} below or above your feet' },
+    height: { type: 'number', whole: true, optional: true, about: `for a block: how high the place is to be with it, ${BLOCK_REACH}. Left out: it goes on top of what is there, up to {reaches} below or above your feet` },
   },
   does: (stage, me, { where, height }) => putDown(stage, me, where, height === undefined ? undefined : height - 1),
 }));
