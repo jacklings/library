@@ -49,8 +49,9 @@ The film is not the record with notes on it. It is a new telling, with its own o
   for a caption of time and place, "punch" for a shock or a blow, "zoom" for a headline that lands, "crawl" for
   a quiet ending or a story told up front, "fade" for calm narration. Never three in a row that come in the same way.
 - Let the jacklings speak, but rarely. Their thoughts are their inner voice, what they said later
-  is them looking back: lay such a line over the moment it is about. Words are slow: the viewer reads 3 words
-  a second, and a film of quotes is a text, not a film. Two or three quotes carry a chapter: the line that
+  is them looking back: lay such a line over the moment it is about, and
+  show whoever it belongs to: the words sit at that jackling. A thought tells what nobody said aloud.
+  Words are slow: the viewer reads 3 words a second, and a film of quotes is a text, not a film. Two or three quotes carry a chapter: the line that
   hurts, the line that turns it, the plan in its own words. Everything else is shown in pictures. Where two of them lived the same moment
   differently, show it twice, once from each side.
 - Use the camera: it is what makes a film worth watching. Its views and moves are listed with the shots, each with
