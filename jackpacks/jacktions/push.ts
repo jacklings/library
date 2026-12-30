@@ -5,7 +5,7 @@ import { FLIES, middle, rested } from './rest.ts';
 
 const refuse = (told: string): ActAnswer => ({ told, refused: true });
 
-export const push = trait.verb('push', 'Push something or somebody next to you away from you.', () => ({
+export const push = trait.verb('push', 'Push something or somebody next to you one step away from you: it falls if nothing holds it there.', () => ({
   look: { icon: 'move', moves: 'push' },
   to: 'thing',
   usually: (_kind, what) => what === JACKLING,

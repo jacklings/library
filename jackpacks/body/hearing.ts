@@ -1,7 +1,8 @@
-// Hearing: speech by distance, in full nearby and with words lost further away, and the steps of who
-// walks out of sight. The verbs that make a sound bring it; a stage calls heard for sounds of its own.
+// Hearing: speech by distance, in full nearby and with words lost further away, the steps of who
+// walks out of sight, and blocks that fall. The verbs that make a sound bring it, and walking what
+// falls; a stage calls heard for sounds of its own.
 
-import { wayOf, type Body, type Cell, type Stage } from '@jacklings/stage';
+import { BLOCK, cellKey, wayOf, type Body, type Cell, type Event, type Stage } from '@jacklings/stage';
 
 /** How far each loudness is heard, in times as far as one hears; and how it is said. */
 export const LOUDNESS = {
@@ -41,3 +42,17 @@ export function footsteps(stage: Stage, walker: Body, from: Cell): void {
     stage.tell(body, `You hear steps to the ${wayOf(dx, dy)}, ${now < before ? 'coming closer' : 'going away'}.`);
   }
 }
+
+/** Blocks fell: who is near enough hears where, or sees it, but not whose doing it was. Whoever did it knows. What lies about is too light to be heard. */
+export const crash: Event = (stage, { fallen = [], by }) => {
+  const landed = fallen.filter(({ what }) => what === BLOCK).map(({ at }): Cell => [at![0], at![1]]);
+  const cells = [...new Map(landed.map(cell => [cellKey(cell), cell])).values()];
+  for (const body of stage.present()) {
+    if (body === by) continue;
+    const near = (cell: Cell) => Math.hypot(cell[0] - body.cell[0], cell[1] - body.cell[1]) <= body.hears;
+    const at = (sees: boolean) => cells.filter(cell => stage.sees(body, cell) === sees && (sees || near(cell))).map(cell => stage.said(body, cell)).join(' and ');
+    const seen = at(true), unseen = at(false);
+    if (seen) stage.tell(body, `You see something heavy fall at ${seen}.`);
+    if (unseen) stage.tell(body, `You hear something heavy fall at ${unseen}.`);
+  }
+};

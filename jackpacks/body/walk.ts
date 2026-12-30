@@ -1,7 +1,7 @@
 // Walking a path, step by step, until something is in the way or the land ends; and jumping.
 
 import { SIDES, WAYS, trait, type ActAnswer, type Cell, type Handle, type Place } from '@jacklings/stage';
-import { footsteps } from './hearing.ts';
+import { crash, footsteps } from './hearing.ts';
 
 const FAR = 30;
 
@@ -22,6 +22,7 @@ function legs(text: string): [steps: number, way: string][] | undefined {
 
 export const walk = trait.verb('walk', `Walk a path: steps and directions, one after the other, like "3 east" or "2 north, 4 north-east", at most ${FAR} steps in one walk. You stop where something is in your way or the land ends. Tells what is in sight then.`, () => ({
   look: { icon: 'footprints' },
+  stage: { on: { fell: crash } },
   args: { path: { type: 'text', about: `directions are ${Object.keys(WAYS).join(', ')}` } },
   does(stage, me, args): ActAnswer {
     const path = legs(args.path);

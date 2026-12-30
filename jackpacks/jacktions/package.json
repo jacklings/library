@@ -39,7 +39,7 @@
       {
         "kind": "verb",
         "name": "push",
-        "about": "Push something or somebody next to you away from you."
+        "about": "Push something or somebody next to you one step away from you: it falls if nothing holds it there."
       },
       {
         "kind": "verb",

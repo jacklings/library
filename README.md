@@ -49,7 +49,7 @@ JavaScript with its types and makes its `.jackpack`, as anyone's, v1 unless `--v
 
 | Package | What |
 |---|---|
-| `@jacklings/body` | Walking, jumping and sitting down, on a seat or on the ground; saying, whispering and shouting; eating. A stage can seat one from the start (`seat`). Others hear the steps and the words (`heard`, for a stage's own sounds). Where one dies, its body lies for a while (`corpse`). |
+| `@jacklings/body` | Walking, jumping and sitting down, on a seat or on the ground; saying, whispering and shouting; eating. A stage can seat one from the start (`seat`). Others hear the steps, the words and blocks that fall (`heard`, for a stage's own sounds). Where one dies, its body lies for a while (`corpse`). |
 | `@jacklings/orientation` | Looking around or closely, one's watch, and the sights: `sight` in words, `map` drawn from above and from the front; a clock on a post and an hourglass that show the time left, and a sign post. |
 | `@jacklings/jacktions` | Taking, putting, giving, throwing and pushing; ringing and pressing; chopping, digging and setting on fire; and the shapes bell, button, axe, shovel, sheet and ball. |
 | `@jacklings/social` | The verb `name`, to name things, places, others or oneself; the verb `vote`: everyone votes in secret for the one they want out, the one with the most votes is out, and after a tie there is a second vote, then a lot; with an announcement and the ballots; the phases `epilogue`, where the jacklings talk it over, and `groupInterview`, an interviewer AI asking them together what happened. |
