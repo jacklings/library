@@ -30,27 +30,28 @@ export function noticed(stage: Stage, me: Body, thing: Handle, close: boolean): 
 
 const near = (me: Body, cell: Cell): boolean => Math.abs(me.cell[0] - cell[0]) + Math.abs(me.cell[1] - cell[1]) <= 1;
 
-/** What there is to see of a cell besides who stands there: its blocks and what lies on them, from below, and its height. */
-export interface Sighted { blocks: Handle[]; lying: Handle[]; height: number }
+/** What there is to see of a cell besides who stands there: its blocks by level and thing, and what lies on them, from below; its top block, and its height. */
+export interface Sighted { levels: [z: number, kind: string][]; lying: Handle[]; top: Handle | undefined; height: number }
 
-const levelOf = (thing: Handle): number => Math.floor(thing.at![2]);
+const covering = (stage: Stage, levels: Sighted['levels']): number[] => levels.flatMap(([z, kind]) => (stage.thingOf(kind)?.covers ? [z] : []));
+const covers = (stage: Stage, cell: Cell): boolean => covering(stage, stage.column(cell)).length > 0;
 
-/** Of a cell, all; `covered`, what is seen from further than a step: not what lies in a block that covers. */
-function sighted(stage: Stage, cell: Cell, covered: boolean): Sighted {
-  const all = stage.column(cell).map(([z]) => stage.block([cell[0], cell[1], z])!);
-  const under = new Set(covered ? all.filter(block => stage.thingOf(block)?.covers).map(block => levelOf(block) + 1) : []), shows = (thing: Handle) => !under.has(levelOf(thing));
-  const blocks = all.filter(shows);
-  return { blocks, lying: stage.lying(cell).filter(shows), height: blocks.length ? levelOf(blocks.at(-1)!) + 1 : 0 };
+/** Of a cell, all; `afar`, what is seen from further than a step: not what lies in a block that covers. */
+function sighted(stage: Stage, cell: Cell, afar: boolean): Sighted {
+  const all = stage.column(cell), lying = stage.lying(cell), under = afar ? covering(stage, all).map(z => z + 1) : [];
+  const levels = under.length ? all.filter(([z]) => !under.includes(z)) : all, top = levels.at(-1);
+  return {
+    levels, lying: under.length ? lying.filter(({ at }) => !under.includes(Math.floor(at![2]))) : lying,
+    top: top && stage.block([cell[0], cell[1], top[0]]), height: top ? top[0] + 1 : 0,
+  };
 }
 
 /** What a jackling sees of a cell from where it is. */
 export const seenAt = (stage: Stage, me: Body, cell: Cell): Sighted => sighted(stage, cell, !near(me, cell));
 
-const covers = (stage: Stage, cell: Cell): boolean => stage.column(cell).some(([, kind]) => stage.thingOf(kind)?.covers);
-
 /** What it notices of the things of a cell, in sentences. */
-export const notices = (stage: Stage, me: Body, cell: Cell, close: boolean, { blocks, lying } = seenAt(stage, me, cell)): string[] =>
-  [...blocks.slice(-1), ...lying.slice(-1)].flatMap(thing => noticed(stage, me, thing, close) ?? []);
+export const notices = (stage: Stage, me: Body, cell: Cell, close: boolean, { top, lying } = seenAt(stage, me, cell)): string[] =>
+  [...top ? [top] : [], ...lying.slice(-1)].flatMap(thing => noticed(stage, me, thing, close) ?? []);
 
 export function atFeet(stage: Stage, me: Body): string {
   const lying = stage.items(me.at), heap = lying.length ? pile(stage, me, lying) : '';
@@ -59,9 +60,9 @@ export function atFeet(stage: Stage, me: Body): string {
 
 /** A cell as it is seen from afar: its height and top block, what lies on it, the names it has, what one notices there. */
 function described(stage: Stage, me: Body, cell: Cell, seen = seenAt(stage, me, cell)): string {
-  const { blocks, lying, height } = seen, block = blocks.at(-1), place = me.names.of(cell);
-  if (!block) return 'nothing: the world ends there';
-  return `${height}, ${named(stage, me, block)}`
+  const { top, lying, height } = seen, place = me.names.of(cell);
+  if (!top) return 'nothing: the world ends there';
+  return `${height}, ${named(stage, me, top)}`
     + (lying.length ? `, with ${pile(stage, me, lying)} on top` : '')
     + (place ? `, the place you call "${place}"` : '')
     + notices(stage, me, cell, false, seen).map(text => ` (${text})`).join('');
@@ -124,9 +125,9 @@ export function passes(stage: Stage, me: Body): void {
 export function around(stage: Stage, me: Body): Seen {
   const reach = me.sees, cells = new Map<string, string>(), covering = new Map<string, string>();
   for (const cell of stage.disc(reach, me.cell)) if (!same(cell, me.cell)) {
-    const afar = fromAfar(stage, me, cell);
-    cells.set(cellKey(cell), described(stage, me, cell));
-    if (afar !== undefined) covering.set(cellKey(cell), afar);
+    const key = cellKey(cell), text = described(stage, me, cell);
+    cells.set(key, text);
+    if (covers(stage, cell)) covering.set(key, near(me, cell) ? fromAfar(stage, me, cell)! : text);
   }
   const others = stage.bodies().filter(other => other !== me && stage.sees(me, other.cell));
   const beings = others.map(other => `${stage.who(me, other)} is at ${whereIs(stage, me, other)}${holding(stage, other)}.${
