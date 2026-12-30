@@ -69,7 +69,7 @@ export const palm = trait.shape('palm', 'A whole palm, its trunk bent, its frond
 export const pig = trait.shape('pig', 'A pig with a curly tail.', () => ({ shape: pigShape }));
 export const pumpkin = trait.shape('pumpkin', 'A ribbed pumpkin with its stalk.', () => ({ shape: pumpkinShape }));
 export const rabbit = trait.shape('rabbit', 'A rabbit.', () => ({ shape: rabbitShape }));
-export const reedBed = trait.shape('reed-bed', 'Wet ground with high reeds on it, thicker as its fact `grown` says, from 0 to 2: a block of ground, one walks through the reeds.', () => ({ shape: reedBedShape }));
+export const reedBed = trait.shape('reed-bed', 'High reeds that fill a place, thicker as the fact `grown` says, from 0 to 2.', () => ({ shape: reedBedShape }));
 export const reeds = trait.shape('reeds', 'Reeds with brown heads, for the edge of the water.', () => ({ shape: reedsShape }));
 export const ripeCrop = trait.shape('ripe-crop', 'A field of ripe crop in rows, its ears full.', () => ({ shape: ripeCropShape }));
 export const rock = trait.shape('rock', 'A big rock.', () => ({ shape: rockShape }));
@@ -84,5 +84,5 @@ export const tallGrass = trait.shape('tall-grass', 'Tall grass, blades of differ
 export const treetop = trait.shape('treetop', 'The crown of a tree, of leaves.', () => ({ shape: treetopShape }));
 export const trunk = trait.shape('trunk', 'The trunk of a tree.', () => ({ shape: trunkShape }));
 export const waterLily = trait.shape('water-lily', 'Water lilies, one in blossom, that lie on the water under their block.', () => ({ shape: waterLilyShape }));
-export const wheat = trait.shape('wheat', 'Soil with high ripe wheat on it, thicker as its fact `grown` says, from 0 to 2: a block of ground, one walks through the wheat.', () => ({ shape: wheatShape }));
+export const wheat = trait.shape('wheat', 'High ripe wheat that fills a place, thicker as the fact `grown` says, from 0 to 2.', () => ({ shape: wheatShape }));
 export const wolf = trait.shape('wolf', 'A wolf, its tail bushy.', () => ({ shape: wolfShape }));

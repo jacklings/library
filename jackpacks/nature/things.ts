@@ -173,7 +173,7 @@ export const stone: Maker<ThingTrait, []> = trait.thing('stone', 'Stone: too har
 }));
 
 export const soil: Maker<ThingTrait, []> = trait.thing('soil', 'Soil: dug out, it is carried as a block; bare, it grows over with grass after a while.', () => ({
-  what: BLOCK, ...ground, called: 'block of soil', look: { colour: '#7a5536' },
+  what: BLOCK, ...ground, fertile: true, called: 'block of soil', look: { colour: '#7a5536' },
   on: {
     dig: dugOut(),
     fire: 'Soil does not burn.',
@@ -183,7 +183,7 @@ export const soil: Maker<ThingTrait, []> = trait.thing('soil', 'Soil: dug out, i
 }));
 
 export const grass: Maker<ThingTrait, []> = trait.thing('grass', 'Grass over soil: dug out, it comes out as soil.', () => ({
-  what: BLOCK, ...ground, called: 'block of grass', look: { colour: '#4f8f34' },
+  what: BLOCK, ...ground, fertile: true, called: 'block of grass', look: { colour: '#4f8f34' },
   on: { dig: dugOut('soil'), fire: 'The grass is too green to burn.' },
   brings: [soil],
 }));

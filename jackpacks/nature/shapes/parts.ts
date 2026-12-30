@@ -2,7 +2,7 @@
 
 import { box, type Gives, type Part, type Triple } from '@jacklings/looks';
 
-export const WOOD = '#8a5a3b', DARK_WOOD = '#6b4a2e', FLAME = '#ffd45a', DARK = '#2b3038', WHITE = '#f1eee6', PINK = '#e9a3a3', HORN = '#d9c9a3', BEAK = '#e89a2c', CUT = '#c79c6a', SOIL = '#8a6b3f', MUD = '#6d6a48', STRAW = '#d3a640', EAR = '#e9bf55';
+export const WOOD = '#8a5a3b', DARK_WOOD = '#6b4a2e', FLAME = '#ffd45a', DARK = '#2b3038', WHITE = '#f1eee6', PINK = '#e9a3a3', HORN = '#d9c9a3', BEAK = '#e89a2c', CUT = '#c79c6a', STRAW = '#d3a640', EAR = '#e9bf55';
 
 /** A number in [0, 1) that is a cell's own; `salt` gives another for each use. */
 export const hashed = (x: number, y: number, salt: number): number => {

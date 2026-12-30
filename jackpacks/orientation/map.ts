@@ -2,7 +2,7 @@
 // the sign of its top block, its edges saying where each column and row is; beside it, what it faces,
 // drawn from the front; below them what the maps cannot say. The rest of it is as sight in words says it.
 
-import { BLOCK, CREATURE, cellOf, trait, type Body, type Cell, type Stage } from '@jacklings/stage';
+import { BLOCK, CREATURE, GROWTH, cellOf, trait, type Body, type Cell, type Stage } from '@jacklings/stage';
 import { forgets, grouped, lookedAt, news, notices, passes, seenAt, surroundings, type Seeing, type Seen } from './sight.ts';
 
 const same = (a: Cell, b: Cell) => a[0] === b[0] && a[1] === b[1];
@@ -16,17 +16,17 @@ function headed(stage: Stage, me: Body, title: string, reading: string, meant: M
   return [title, ...stage.once(me, reading) ? [reading] : [], ...signs.length ? [`${signs.join(', ')}.`] : []].join(' ');
 }
 
-/** Each thing its letter: its own sign, else one of its name; capital for a block. */
+/** Each thing its letter: its own sign, else one of its name; capital for a block or a growth. */
 function lettersOf(stage: Stage): Record<string, string> {
   const letters: Record<string, string> = {}, taken = new Set<string>();
   const give = (name: string, called: string, capital: boolean, own?: string) => {
     const free = [...called, ...'abcdefghijklmnopqrstuvwxyz'].filter(letter => /[a-z]/i.test(letter)).map(letter => (capital ? letter.toUpperCase() : letter.toLowerCase()));
     taken.add(letters[name] = own ?? free.find(letter => !taken.has(letter))!);
   };
-  const all = [...stage.things()];
+  const all = [...stage.things()], capital = (what: string) => what === BLOCK || what === GROWTH;
   for (const [name, { thing }] of all) if (thing.sign) give(name, '', true, thing.sign);
-  for (const [name, { what, thing }] of all) if (!thing.sign && what === BLOCK) give(name, thing.called ?? name, true);
-  for (const [name, { what, thing }] of all) if (!thing.sign && what !== BLOCK) give(name, thing.called ?? name, false);
+  for (const [name, { what, thing }] of all) if (!thing.sign && capital(what)) give(name, thing.called ?? name, true);
+  for (const [name, { what, thing }] of all) if (!thing.sign && !capital(what)) give(name, thing.called ?? name, false);
   return letters;
 }
 

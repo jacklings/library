@@ -30,19 +30,23 @@ export function noticed(stage: Stage, me: Body, thing: Handle, close: boolean): 
 
 const near = (me: Body, cell: Cell): boolean => Math.abs(me.cell[0] - cell[0]) + Math.abs(me.cell[1] - cell[1]) <= 1;
 
-/** What there is to see of a cell besides who stands there: its blocks by level and thing, and what lies on them, from below; its top block, and its height. */
+/** What there is to see of a cell besides who stands there: its blocks by level, each as its surface, and what lies on them, from below; the surface of the top one, and its height. */
 export interface Sighted { levels: [z: number, kind: string][]; lying: Handle[]; top: Handle | undefined; height: number }
 
-const covering = (stage: Stage, levels: Sighted['levels']): number[] => levels.flatMap(([z, kind]) => (stage.thingOf(kind)?.covers ? [z] : []));
-const covers = (stage: Stage, cell: Cell): boolean => covering(stage, stage.column(cell)).length > 0;
+/** The levels of a cell at which a growth covers what lies in it. */
+const coveredIn = (stage: Stage, cell: Cell): number[] => stage.column(cell).map(([z]) => z + 1).filter(z => {
+  const growth = stage.growth([...cell, z]);
+  return growth && stage.thingOf(growth)!.covers;
+});
+const covers = (stage: Stage, cell: Cell): boolean => coveredIn(stage, cell).length > 0;
 
-/** Of a cell, all; `afar`, what is seen from further than a step: not what lies in a block that covers. */
+/** Of a cell, all; `afar`, what is seen from further than a step: not what lies in a growth that covers. */
 function sighted(stage: Stage, cell: Cell, afar: boolean): Sighted {
-  const all = stage.column(cell), lying = stage.lying(cell), under = afar ? covering(stage, all).map(z => z + 1) : [];
-  const levels = under.length ? all.filter(([z]) => !under.includes(z)) : all, top = levels.at(-1);
+  const covered = afar ? coveredIn(stage, cell) : [], seen = (z: number) => !covered.includes(z);
+  const surfaces = stage.column(cell).flatMap(([z]) => (seen(z) ? [[z, stage.surface([...cell, z])!] as const] : [])), top = surfaces.at(-1);
   return {
-    levels, lying: under.length ? lying.filter(({ at }) => !under.includes(Math.floor(at![2]))) : lying,
-    top: top && stage.block([cell[0], cell[1], top[0]]), height: top ? top[0] + 1 : 0,
+    levels: surfaces.map(([z, { kind }]) => [z, kind]), lying: stage.lying(cell).filter(({ at }) => seen(Math.floor(at![2]))),
+    top: top?.[1], height: top ? top[0] + 1 : 0,
   };
 }
 
