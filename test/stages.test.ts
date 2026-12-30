@@ -118,22 +118,22 @@ test('a map explains itself and each sign once to a jackling: later maps are bar
 });
 
 test('in orchard a berry makes a jackling sick: it loses strength twice as fast and is told so with its hunger; another berry changes nothing, an apple heals it', async () => {
-  const { act, pass, things, lines } = played(await stageOf('orchard'), { seed: 394, params: { settings: { size: 'small' }, cast: [{ role: 'jackling', model: '', prompt: '', count: 1 }], saving: 'medium', minutes: 15 } });
+  const { act, pass, things, lines } = played(await stageOf('orchard'), { seed: 84, params: { settings: { size: 'small' }, cast: [{ role: 'jackling', model: '', prompt: '', count: 1 }], saving: 'medium', minutes: 15 } });
   const me = () => [...things().values()].find(thing => thing.what === 'jackling')!;
   const told = () => lines.findLast(line => line.type === 'told')!.text;
   assert.ok(lines.some(line => line.type === 'told' && line.text.includes(`You are called ${me().name}.`)), 'it is told the name it drew');
   pass(90);
-  assert.match(await act(1, 'walk', { path: '1 east' }), /^You walked a step east\. You are at \(1, 0\)/);
-  assert.equal(await act(1, 'eat', { what: 'berry', where: '(2, 0)' }), 'You ate the berry. It tastes bitter. You feel sick.');
+  assert.match(await act(1, 'walk', { path: '3 west' }), /You are at \(-3, 0\)/);
+  assert.equal(await act(1, 'eat', { what: 'berry', where: '(-4, 0)' }), 'You ate the berry. It tastes bitter. You feel sick.');
   assert.deepEqual([me().strength, me().sick], [14, true]);
   pass(30);
   assert.equal(me().strength, 10, 'twice as fast');
-  await act(1, 'walk', { path: '1 north-east' });
-  assert.match(await act(1, 'eat', { what: 'berry', where: '(3, 1)' }), /^You ate the berry\. It tastes bitter\.(\n|$)/);
+  await act(1, 'walk', { path: '2 west' });
+  assert.match(await act(1, 'eat', { what: 'berry', where: '(-5, -1)' }), /^You ate the berry\. It tastes bitter\.(\n|$)/);
   pass(30);
   assert.deepEqual([me().strength, me().sick, told()], [6, true, 'You are hungry. You feel sick.']);
-  assert.match(await act(1, 'walk', { path: '5 west, 1 north, 1 west' }), /You are at \(-4, 2\)/);
-  assert.match(await act(1, 'eat', { what: 'apple', where: '(-4, 3)' }), /^You ate the apple\. You feel stronger\. You do not feel sick any more\./);
+  assert.match(await act(1, 'walk', { path: '8 east, 1 north' }), /You are at \(3, 1\)/);
+  assert.match(await act(1, 'eat', { what: 'apple', where: '(3, 2)' }), /^You ate the apple\. You feel stronger\. You do not feel sick any more\./);
   assert.deepEqual([me().strength, me().sick], [12, undefined]);
   pass(15);
   assert.equal(me().strength, 11, 'healed, as fast as before');
