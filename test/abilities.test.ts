@@ -77,6 +77,12 @@ test('one jumps as high and far as it jumps, and its tool says how far that is; 
   assert.match(await act(3, 'jump', { direction: 'east', strength: 1 }), /^There is no "jump" here\./);
 });
 
+test('the longest walk is told before one tries it, and holds', async () => {
+  const { act, tools } = await strip(['plain']), most = Number(/at most (\d+) steps in one walk/.exec(tools(1).walk!.about)![1]);
+  assert.match(await act(1, 'walk', { path: `${most + 1} east` }), new RegExp(`at most ${most} steps`));
+  assert.match(await act(1, 'walk', { path: `${most} east` }), new RegExp(`^You walked ${most} steps east`));
+});
+
 test('one walks up as many levels in a step as it climbs', async () => {
   const at = async (role: string) => {
     const scene = await strip([role]);
@@ -88,11 +94,35 @@ test('one walks up as many levels in a step as it climbs', async () => {
 
 test('one reaches as many levels up as it reaches, with its own numbers in what refuses it', async () => {
   const plain = await strip(['plain']), giant = await strip(['giant']), top = { what: 'brick', where: '1 north' };
-  assert.match(await plain.act(1, 'take', { ...top, height: 5 }), /out of your reach: standing 0 high, you reach from -2 to 3\./);
+  assert.match(await plain.act(1, 'take', { ...top, height: 5 }), /out of your reach: standing 0 high, you reach from -1 to 4\./);
   assert.match(await giant.act(1, 'take', { ...top, height: 5 }), /^You took a brick\./);
   for (const [{ act }, high] of [[plain, 3], [giant, 5]] as const) {
     await act(1, 'take', { what: 'brick', where: '1 west' });
     assert.match(await act(1, 'put', { where: '1 east', height: 9 }), new RegExp(`you reach from ${2 - high} to ${high}\\.`));
+  }
+});
+
+test('what it does to things says how far one reaches, sideways and up and down, with its own numbers; and it reaches so far', async () => {
+  const scene = await strip(['plain', 'giant']), top = { what: 'brick', where: '1 north' };
+  const says = (who: number, tool: string, arg: string) => String((asked(scene, who, tool, arg) as { description: string }).description);
+  for (const tool of ['take', 'put']) assert.match(says(1, tool, 'where'), /: you reach where you stand and one step north, east, south or west of it$/);
+  assert.match(says(1, 'take', 'height'), /You reach a thing from 2 below your feet to 2 above them, a block from 1 below to 4 above$/);
+  assert.match(says(2, 'take', 'height'), /You reach a thing from 4 below your feet to 4 above them, a block from 3 below to 6 above$/);
+  assert.match(says(1, 'put', 'height'), /from 1 below your feet to 3 above them\. .* up to 2 below or above your feet$/);
+  assert.match(says(2, 'put', 'height'), /from 3 below your feet to 5 above them\. .* up to 4 below or above your feet$/);
+  const { act } = await strip(['plain']);
+  await act(1, 'take', { ...top, height: 1 });
+  await act(1, 'put', { where: '1 west' });
+  assert.match(await act(1, 'take', { ...top, height: 4 }), /^You took a brick\./);
+  assert.match(await act(1, 'put', { where: '1 east', height: 4 }), /^A block 4 high is out of your reach/);
+  assert.match(await act(1, 'put', { where: '1 north', height: 3 }), /^There is a brick already/);
+});
+
+test('what is said is said whole, however long', async () => {
+  const long = 'word '.repeat(1000).trim(), scene = await strip(['plain', 'plain']);
+  for (const [tool, does] of [['say', 'says'], ['whisper', 'whispers'], ['shout', 'shouts']] as const) {
+    assert.ok((await scene.act(1, tool, { text: long })).includes(`"${long}"`));
+    assert.equal(told(scene, 2, new RegExp(` ${does}: `)).filter(text => text.includes(`"${long}"`)).length, 1);
   }
 });
 

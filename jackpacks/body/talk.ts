@@ -3,16 +3,14 @@
 import { trait } from '@jacklings/stage';
 import { LOUDNESS, heard, type Loudness } from './hearing.ts';
 
-const MOST = 500;
 const DONE = { whisper: 'whispered', normal: 'said', shout: 'shouted' } satisfies Record<Loudness, string>;
 
 const spoken = (name: string, about: string, loudness: Loudness) => trait.verb(name, about, () => ({
   look: { icon: 'message-circle', words: 'text', ...loudness !== 'normal' && { loudness } },
   args: { text: { type: 'text', about: 'the words to say' } },
   does(stage, me, { text }) {
-    const said = text.slice(0, MOST);
-    heard(stage, me, said, loudness);
-    return { told: `You ${DONE[loudness]}: "${said}"` };
+    heard(stage, me, text, loudness);
+    return { told: `You ${DONE[loudness]}: "${text}"` };
   },
 }));
 

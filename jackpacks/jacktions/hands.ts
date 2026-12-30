@@ -1,7 +1,7 @@
 // What hands do: take, put down and give. A taken block leaves its place and is in the hand, and a
 // block again where it is put.
 
-import { BLOCK, ITEM, JACKLING, POSITION, isBody, trait, type ActAnswer, type Body, type Place, type Stage } from '@jacklings/stage';
+import { BLOCK, ITEM, JACKLING, POSITION, REACH, isBody, trait, type ActAnswer, type Body, type Place, type Stage } from '@jacklings/stage';
 import { rested, roomFor } from './rest.ts';
 
 const refuse = (told: string): ActAnswer => ({ told, refused: true });
@@ -55,8 +55,8 @@ function putDown(stage: Stage, me: Body, where: string, height: number | undefin
 export const put = trait.verb('put', 'Put down what you carry. A block can be put at a height, over your head too: it stays there if a block under it or beside it holds it, else it falls.', () => ({
   look: { icon: 'arrow-down-to-dot' },
   args: {
-    where: { type: 'text', about: `a position like ${POSITION}, or "here", or a name you gave a place or a thing there` },
-    height: { type: 'number', whole: true, optional: true, about: 'for a block: how high the place is to be with it. Left out: it goes on top of what is there' },
+    where: { type: 'text', about: `a position like ${POSITION}, or "here", or a name you gave a place or a thing there: ${REACH}` },
+    height: { type: 'number', whole: true, optional: true, about: 'for a block: how high the place is to be with it, from {reaches - 1} below your feet to {reaches + 1} above them. Left out: it goes on top of what is there, up to {reaches} below or above your feet' },
   },
   does: (stage, me, { where, height }) => putDown(stage, me, where, height === undefined ? undefined : height - 1),
 }));

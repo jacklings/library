@@ -38,7 +38,7 @@
       {
         "kind": "verb",
         "name": "walk",
-        "about": "Walk a path: steps and directions, one after the other, like \"3 east\" or \"2 north, 4 north-east\". You stop where something is in your way or the land ends. Tells what is in sight then."
+        "about": "Walk a path: steps and directions, one after the other, like \"3 east\" or \"2 north, 4 north-east\", at most 30 steps in one walk. You stop where something is in your way or the land ends. Tells what is in sight then."
       },
       {
         "kind": "verb",

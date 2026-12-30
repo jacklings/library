@@ -20,7 +20,7 @@ function legs(text: string): [steps: number, way: string][] | undefined {
   return path.length && count === undefined ? path : undefined;
 }
 
-export const walk = trait.verb('walk', 'Walk a path: steps and directions, one after the other, like "3 east" or "2 north, 4 north-east". You stop where something is in your way or the land ends. Tells what is in sight then.', () => ({
+export const walk = trait.verb('walk', `Walk a path: steps and directions, one after the other, like "3 east" or "2 north, 4 north-east", at most ${FAR} steps in one walk. You stop where something is in your way or the land ends. Tells what is in sight then.`, () => ({
   look: { icon: 'footprints' },
   args: { path: { type: 'text', about: `directions are ${Object.keys(WAYS).join(', ')}` } },
   does(stage, me, args): ActAnswer {
