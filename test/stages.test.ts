@@ -139,6 +139,34 @@ test('in orchard a berry makes a jackling sick: it loses strength twice as fast 
   assert.equal(me().strength, 11, 'healed, as fast as before');
 });
 
+test('in orchard a jackling is told the strength it has left at each point from 5 down, once, whether it waits or acts, and again after it recovered', async () => {
+  const { act, pass, settled, things, lines } = played(await stageOf('orchard'), { seed: 84, params: { settings: { size: 'small' }, cast: [{ role: 'jackling', model: '', prompt: '', count: 1 }], saving: 'medium', minutes: 15 } });
+  const strength = () => [...things().values()].find(thing => thing.what === 'jackling')!.strength;
+  const left = () => lines.flatMap(line => (line.type === 'told' ? line.text.match(/You are hungry\. You have \d+ strength left before you collapse\./g) ?? [] : []));
+  const lefts = (...points: number[]) => points.map(point => `You are hungry. You have ${point} strength left before you collapse.`);
+  await act(1, 'walk', { path: '3 east, 1 north' });
+  pass(14 * 15);
+  assert.deepEqual([strength(), left()], [6, []]);
+  await act(1, 'look');
+  let woken: string | undefined;
+  void act(1, 'wait', { seconds: 60 }).then(answer => { woken = answer; });
+  await settled();
+  assert.equal(woken, undefined);
+  pass(15);
+  await settled();
+  assert.match(woken!, /You have 5 strength left before you collapse\./);
+  pass(14);
+  assert.deepEqual(left(), lefts(5), 'not repeated while it stays');
+  pass(1 + 3 * 15);
+  assert.deepEqual([strength(), left()], [1, lefts(5, 4, 3, 2, 1)]);
+  assert.match(await act(1, 'eat', { what: 'apple', where: '(3, 2)' }), /^You ate the apple\./);
+  assert.deepEqual([strength(), left().length], [7, 5]);
+  pass(15);
+  assert.equal(left().length, 5);
+  assert.match(await act(1, 'dig', { what: 'block of grass', where: '(4, 1)' }), /You have 5 strength left before you collapse\./);
+  assert.deepEqual([strength(), left()], [5, lefts(5, 4, 3, 2, 1, 5)]);
+});
+
 test('who leaves alive leaves no body; a stage without the trait has none where one dies, and the dying is written as before', async () => {
   const grave = played(loaded(await built({ folder: join(HERE, 'test', 'stages', 'grave'), id: 'test/grave' })).stage!, { seed: 1 });
   await grave.act(1, 'leave');

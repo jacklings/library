@@ -28,6 +28,8 @@ const BUSHES_PER_CELL = 0.008;
 const COLLAPSE = ['collapsed from hunger', 'You have no strength left. You collapse.'] as const;
 /** What a jackling is told as its strength falls to or below each, the lowest first. */
 const HUNGRY = [[4, 'You are very hungry. You feel weak.'], [8, 'You are hungry.'], [12, 'You are a bit hungry.']] as const;
+/** From this strength down, a jackling is told how much it has left. */
+const LOW = 5;
 /** Strength lost every so many seconds, and while sick. */
 const HUNGER = { every: 15, usual: 1, sick: 2 };
 
@@ -156,9 +158,10 @@ export default defineStage({
     look: { bars: [{ fact: 'strength', most: STRENGTH.full, icon: 'zap' }] },
     on: {
       appears: (_stage, { thing }) => thing.set({ strength: STRENGTH.full }),
-      changes: (_stage, { thing, args }) => {
-        const starved = args?.strength !== undefined && thing.strength <= 0 && thing.alive;
-        if (starved) thing.die(...COLLAPSE);
+      changes: (stage, { thing, args }) => {
+        if (args?.strength === undefined || !thing.alive) return;
+        if (thing.strength <= 0) thing.die(...COLLAPSE);
+        else if (thing.strength <= LOW) stage.tell(thing, `You are hungry. You have ${thing.strength} strength left before you collapse.`);
       },
     },
   },
