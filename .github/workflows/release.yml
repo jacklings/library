@@ -42,7 +42,7 @@ jobs:
     needs: verify
     runs-on: ubuntu-latest
     environment: release
-    timeout-minutes: 20
+    timeout-minutes: 60
     permissions:
       contents: read
       id-token: write
