@@ -6,7 +6,7 @@
   "exports": "./index.ts",
   "sideEffects": false,
   "peerDependencies": {
-    "@jacklings/stage": "^0.3.0"
+    "@jacklings/stage": "^0.4.0"
   },
   "jacklings": {
     "traits": [
