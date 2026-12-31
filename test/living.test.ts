@@ -21,7 +21,7 @@ async function grove(count = 1) {
 test('a tree far from water dries out step by step and dies, its bare trunk left; with water near again it turns green as far as it had dried', async () => {
   const { act, pass, at } = await grove(), TREE = ['trunk', 'trunk', 'tree'];
   pass(400);
-  assert.deepEqual([at(0, 0), at(-3, 0)], [['trunk', 'trunk'], TREE], 'six steps from the pond, and three');
+  assert.deepEqual([at(0, 0), at(-3, 0)], [['dead', 'dead'], TREE], 'six steps from the pond, and three');
   await act(1, 'drain');
   pass(130);
   assert.deepEqual(at(-3, 0), ['trunk', 'trunk', 'drying']);
@@ -33,7 +33,7 @@ test('a tree far from water dries out step by step and dies, its bare trunk left
   pass(130);
   assert.deepEqual(at(-3, 0), TREE);
   pass(400);
-  assert.deepEqual([at(0, 0), at(-3, 0)], [['trunk', 'trunk'], TREE]);
+  assert.deepEqual([at(0, 0), at(-3, 0)], [['dead', 'dead'], TREE]);
 });
 
 test('wheat far from water thins out until it is gone', async () => {

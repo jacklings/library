@@ -24,13 +24,17 @@ const SPARKS = 2;
 const CATCH = 0.6;
 const ROTS = 180;
 
-/** A tree's crown, from green to dry. Past the last the tree is dead: a bare trunk. `said`: as the tree gets there. */
+/** A tree's crown, from green to dry. Past the last the tree is dead: its trunk is `dead`. `said`: as the tree gets there. */
 const CROWNS = [
   { kind: 'tree', colour: '#2f7d32', called: 'tree', sign: 'T', said: '' },
   { kind: 'drying', colour: '#a9a43c', called: 'drying tree', sign: 'D', said: 'is drying out' },
   { kind: 'withered', colour: '#8a6d3b', called: 'withered tree', sign: 'd', said: 'has withered' },
 ] as const;
 const isCrown = (kind: string) => CROWNS.some(crown => crown.kind === kind);
+/** A tree's trunk, under its crown or bare. */
+const isTrunk = (kind: string) => kind === 'trunk' || kind === 'dead';
+/** What each part of a tree may be meant by, whatever it is called. */
+const PART = 'tree trunk';
 
 /** Where trees stand and live, as the stage's fact `trees`. */
 const trees = (stage: Stage): string[] => (stage.fact('trees') as string[] | undefined) ?? [];
@@ -40,7 +44,7 @@ const cellOf = (at: Place): Cell => [at[0], at[1]];
 /** A tree is counted while it lives, whatever state it is in. */
 const counted: Event = (stage, { thing }) => stage.set({ trees: [...new Set([...trees(stage), cellKey(cellOf(thing.at!))])] });
 const uncounted: Event = (stage, { thing }) => stage.set({ trees: trees(stage).filter(key => key !== cellKey(cellOf(thing.at!))) });
-const isTree = (stage: Stage, cell: Cell) => stage.column(cell).some(([, kind]) => kind === 'trunk' || kind === 'sapling');
+const isTree = (stage: Stage, cell: Cell) => stage.column(cell).some(([, kind]) => isTrunk(kind) || kind === 'sapling');
 /** Trees never stand next to each other, so there is always a way between them. */
 export const crowded = (stage: Stage, cell: Cell): boolean => stage.square(3, cell).some(near => isTree(stage, near));
 const DROWN = 'You are in the water. You drown.';
@@ -65,7 +69,10 @@ export function grow(stage: Stage, [x, y, from]: Place): void {
 const turns = (steps: 1 | -1, said?: string): Event => (stage, { thing }) => {
   const at = thing.at!, next = CROWNS[CROWNS.findIndex(({ kind }) => kind === thing.kind) + steps];
   if (next) stage.place(next.kind, at);
-  else stage.remove(thing);
+  else {
+    stage.remove(thing);
+    for (const [z, kind] of stage.column(cellOf(at))) if (isTrunk(kind)) stage.place('dead', [at[0], at[1], z]);
+  }
   tellOfTree(stage, cellOf(at), said ?? next?.said ?? 'has died');
 };
 /** Far from water a tree dries out and dies; near it again, it turns green. */
@@ -106,7 +113,7 @@ const dugOut = (as?: string): Deed => (stage, { thing, by }) => {
 };
 
 const chopped: Deed = (stage, { thing, by }) => {
-  const cell = cellOf(thing.at!), [x, y] = cell, column = stage.column(cell), stem = column.filter(([, kind]) => kind === 'trunk');
+  const cell = cellOf(thing.at!), [x, y] = cell, column = stage.column(cell), stem = column.filter(([, kind]) => isTrunk(kind));
   for (const [z, kind] of column) if (isCrown(kind)) stage.remove(stage.block([x, y, z])!);
   for (const [z] of stem) stage.place('wood', [x, y, z]);
   tire(by!);
@@ -123,7 +130,7 @@ const cleared: Deed = (stage, { thing, by }) => {
 function ignite(stage: Stage, cell: Cell): void {
   const [x, y] = cell, column = stage.column(cell);
   const green = column.find(([, kind]) => isCrown(kind) || kind === 'sapling');
-  const stem = column.findLast(([, kind]) => kind === 'trunk'), over: Place | undefined = stem && [x, y, stem[0] + 1];
+  const stem = column.findLast(([, kind]) => isTrunk(kind)), over: Place | undefined = stem && [x, y, stem[0] + 1];
   if (!green && (!over || !stage.open(over) || stage.bodyAt(over))) return;
   const flames = stage.place('flames', green ? [x, y, green[0]] : over!);
   tellOfTree(stage, cell, 'is on fire');
@@ -132,7 +139,7 @@ function ignite(stage: Stage, cell: Cell): void {
       if (!same(near, cell) && isTree(stage, near) && stage.random() < CATCH) ignite(stage, near);
   });
   flames.after(BURNS, () => {
-    const burned = stage.column(cell).filter(([, kind]) => kind === 'trunk' || kind === 'flames').sort((a, b) => b[0] - a[0]);
+    const burned = stage.column(cell).filter(([, kind]) => isTrunk(kind) || kind === 'flames').sort((a, b) => b[0] - a[0]);
     for (const [z] of burned) stage.remove(stage.block([x, y, z])!);
     const stoodOn = burned.length ? stage.block([x, y, burned.at(-1)![0] - 1]) : undefined;
     if (stoodOn?.kind === 'grass') stage.place('soil', stoodOn.at!);
@@ -184,14 +191,17 @@ export const wood: Maker<ThingTrait, []> = trait.thing('wood', 'Wood, what is le
   look: { colour: '#a97c4a' }, on: { fire: 'The wood is too fresh to burn.' },
 }));
 
-export const trunk: Maker<ThingTrait, []> = trait.thing('trunk', 'The trunk of a tree, under its crown; bare, the tree is dead. It can be chopped down to wood, and burns.', () => ({
-  what: BLOCK, ...ground, fertile: true, needs: [GROUND], called: 'dead tree', sign: 'X',
+const stem = (called: string, sign: string) => ({
+  what: BLOCK, ...ground, fertile: true, needs: [GROUND], called, also: PART, sign,
   look: { shape: shapes.trunk(), colour: '#6b4a2e' }, on: { chop: chopped, fire: setOnFire },
   brings: [wood, flames],
-}));
+} as const);
+
+export const trunk: Maker<ThingTrait, []> = trait.thing('trunk', 'The trunk of a tree, under its crown. It can be chopped down to wood, and burns.', () => stem('trunk', 'R'));
+export const dead: Maker<ThingTrait, []> = trait.thing('dead', 'A dead tree: its trunk, bare. It can be chopped down to wood, and burns.', () => stem('dead tree', 'X'));
 
 const crown = ({ colour, called, sign }: typeof CROWNS[number], thirst: boolean): ThingDefinition & { on: Events } => ({
-  what: BLOCK, ...ground, called, sign, soft: true, look: { shape: shapes.treetop(), colour },
+  what: BLOCK, ...ground, called, also: PART, sign, soft: true, look: { shape: shapes.treetop(), colour },
   needs: [GROUND, ...thirst ? [THIRST] : []],
   on: { appears: counted, leaves: uncounted, chop: chopped, fire: setOnFire },
 });
@@ -202,7 +212,7 @@ export const tree: Maker<ThingTrait, [options?: { thirst?: boolean }]> = trait.t
   return {
     ...green,
     on: { ...green.on, appears: (stage: Stage, happened: Happened) => { counted(stage, happened); bears(stage, happened.thing, 'apple', FALLS); } },
-    brings: [...thirst ? [drying, withered] : [], trunk, wood, flames, apple],
+    brings: [...thirst ? [drying, withered, dead] : [], trunk, wood, flames, apple],
   };
 });
 

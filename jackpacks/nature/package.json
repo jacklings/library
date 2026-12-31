@@ -28,6 +28,11 @@
       },
       {
         "kind": "thing",
+        "name": "dead",
+        "about": "A dead tree: its trunk, bare. It can be chopped down to wood, and burns."
+      },
+      {
+        "kind": "thing",
         "name": "deer",
         "about": "A deer that wanders about, and often stands and looks."
       },
@@ -114,7 +119,7 @@
       {
         "kind": "thing",
         "name": "trunk",
-        "about": "The trunk of a tree, under its crown; bare, the tree is dead. It can be chopped down to wood, and burns."
+        "about": "The trunk of a tree, under its crown. It can be chopped down to wood, and burns."
       },
       {
         "kind": "thing",
