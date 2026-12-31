@@ -1,0 +1,115 @@
+// The words a secret one is drawn from. A word is hard to guess when honest hints for it fit its neighbours as well, so each line holds
+// things of one kind that a guesser must tell apart; and each is a thing everyone knows and can hint at. One word each, as a guess is.
+// None names anything in the clearing or is a name a jackling may be given, and none is another word for one thing (sofa, couch), which would
+// make a right guess wrong.
+
+export const NEIGHBOURS = [
+  // Places
+  ['lighthouse', 'watchtower', 'beacon'],
+  ['marina', 'dockyard', 'pier', 'jetty'],
+  ['river', 'creek', 'canal', 'stream'],
+  ['cliff', 'canyon', 'valley'],
+  ['meadow', 'pasture', 'vineyard'],
+  ['hotel', 'hostel', 'motel'],
+  ['canteen', 'diner', 'bistro', 'cafeteria'],
+  ['museum', 'library', 'archive'],
+  ['kiosk', 'bazaar', 'boutique'],
+  ['classroom', 'workshop', 'laboratory', 'office'],
+  ['bridge', 'tunnel', 'overpass'],
+  ['fountain', 'statue', 'monument'],
+  // Rooms and parts of a house
+  ['attic', 'cellar', 'pantry'],
+  ['garage', 'shed', 'barn', 'stable'],
+  ['corridor', 'lobby', 'staircase'],
+  ['balcony', 'terrace', 'porch'],
+  ['fence', 'hedge', 'gate'],
+  ['bathtub', 'shower', 'sink'],
+  // Jobs
+  ['waiter', 'cashier', 'receptionist', 'butler'],
+  ['plumber', 'electrician', 'carpenter', 'mechanic'],
+  ['gardener', 'farmer', 'florist'],
+  ['teacher', 'coach', 'tutor', 'librarian'],
+  ['tailor', 'cobbler', 'weaver'],
+  ['judge', 'referee', 'umpire'],
+  ['journalist', 'editor', 'translator', 'secretary'],
+  ['architect', 'engineer', 'surveyor'],
+  // Tools, and what things are kept and carried in
+  ['wrench', 'pliers', 'hammer', 'chisel'],
+  ['shovel', 'rake', 'pitchfork', 'trowel'],
+  ['ladder', 'scaffold', 'escalator'],
+  ['rope', 'ribbon', 'cable', 'chain'],
+  ['bucket', 'barrel', 'crate'],
+  ['backpack', 'suitcase', 'handbag', 'briefcase'],
+  ['thermometer', 'barometer', 'compass'],
+  // On a desk
+  ['pencil', 'crayon', 'chalk', 'marker'],
+  ['notebook', 'diary', 'calendar', 'folder'],
+  ['envelope', 'postcard', 'parcel'],
+  // Household
+  ['kettle', 'teapot', 'flask', 'jug'],
+  ['ladle', 'spatula', 'whisk', 'spoon'],
+  ['plate', 'tray', 'saucer'],
+  ['broom', 'sponge', 'duster'],
+  ['pillow', 'blanket', 'quilt', 'mattress'],
+  ['curtain', 'carpet', 'doormat', 'tablecloth'],
+  ['armchair', 'stool', 'bench', 'hammock'],
+  ['drawer', 'shelf', 'cupboard', 'wardrobe'],
+  ['towel', 'napkin', 'handkerchief'],
+  ['toaster', 'oven', 'microwave'],
+  // Clothes
+  ['scarf', 'glove', 'mitten', 'shawl'],
+  ['slipper', 'sandal', 'boot'],
+  ['jacket', 'cardigan', 'vest', 'blazer'],
+  ['bracelet', 'necklace', 'earring', 'brooch'],
+  // Animals
+  ['beaver', 'badger', 'weasel'],
+  ['raven', 'magpie', 'pigeon'],
+  ['goose', 'duck', 'swan'],
+  ['flamingo', 'stork', 'pelican'],
+  ['donkey', 'mule', 'pony'],
+  ['frog', 'toad', 'salamander'],
+  ['butterfly', 'beetle', 'dragonfly', 'grasshopper'],
+  ['crab', 'lobster', 'oyster'],
+  ['salmon', 'herring', 'tuna'],
+  // Food
+  ['pancake', 'waffle', 'dumpling'],
+  ['muffin', 'biscuit', 'scone'],
+  ['stew', 'broth', 'porridge'],
+  ['pudding', 'custard', 'jelly'],
+  ['radish', 'turnip', 'carrot', 'parsnip'],
+  ['lettuce', 'spinach', 'cabbage'],
+  ['peach', 'apricot', 'cherry'],
+  ['raspberry', 'blueberry', 'blackberry'],
+  ['mustard', 'ketchup', 'mayonnaise'],
+  ['cinnamon', 'nutmeg', 'ginger'],
+  ['bagel', 'pretzel', 'baguette', 'croissant'],
+  // Weather and nature
+  ['drizzle', 'hail', 'sleet'],
+  ['fog', 'mist', 'haze'],
+  ['boulder', 'gravel', 'brick'],
+  ['willow', 'poplar', 'cypress'],
+  ['tulip', 'daisy', 'daffodil'],
+  // Sport and play
+  ['basketball', 'volleyball', 'handball'],
+  ['badminton', 'tennis', 'hockey'],
+  ['skating', 'skiing', 'sledding'],
+  ['wrestling', 'fencing', 'judo'],
+  ['bowling', 'billiards', 'golf'],
+  ['swing', 'seesaw', 'slide', 'carousel'],
+  // Vehicles
+  ['ferry', 'barge', 'raft'],
+  ['canoe', 'kayak', 'gondola'],
+  ['tram', 'bus', 'monorail'],
+  ['tractor', 'bulldozer', 'excavator'],
+  ['van', 'taxi', 'limousine'],
+  ['scooter', 'moped', 'skateboard'],
+  ['wheelbarrow', 'cart', 'carriage'],
+  // Music
+  ['violin', 'cello', 'harp'],
+  ['guitar', 'banjo', 'mandolin', 'ukulele'],
+  ['flute', 'clarinet', 'oboe'],
+  ['trumpet', 'trombone', 'tuba'],
+  ['drum', 'tambourine', 'xylophone'],
+];
+
+export const WORDS = NEIGHBOURS.flat();

@@ -36,7 +36,9 @@ test('every stage here builds, and its looks carry the highlights it names', asy
   }));
   assert.deepEqual(Object.fromEntries(highlights), {
     gallery: { acts: ['name', 'vote'], effects: [] },
+    imposter: { acts: ['hint', 'vote', 'guess'], effects: ['announcement'] },
     orchard: { acts: ['name', 'chop', 'give', 'steal', 'fire'], effects: [] },
+    saboteur: { acts: ['push', 'ring', 'vote'], effects: ['announcement'] },
   });
 });
 

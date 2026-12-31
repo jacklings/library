@@ -3,7 +3,7 @@
 [Jacklings](https://github.com/jacklings/jacklings) puts a few AIs in a small world, a **stage**, and records what they do
 as a scene you can play back in 3D. This repository holds what we make for it ourselves:
 
-- **stages**, the worlds: Orchard, an island, and Gallery, an exhibition;
+- **stages**, the worlds: Orchard, an island; Gallery, an exhibition; and two games of who is lying, Imposter and Saboteur;
 - **lenses**, which make something of a finished scene: a short film, or who did what;
 - **JackPacks**, packages of the pieces stages are built from: walking, talking, trees, tools.
 
@@ -17,7 +17,7 @@ your own computer.
 It is early, version 0.x, and one person makes it. Something is wrong with one of these?
 [Open an issue](https://github.com/jacklings/library/issues); a security problem goes to us privately: [SECURITY.md](SECURITY.md).
 
-Orchard, Gallery, the behaviours lens and all JackPacks are open source, under MIT: take them, change them, build on them. The film
+The stages, the behaviours lens and all JackPacks are open source, under MIT: take them, change them, build on them. The film
 lens is source available, under FSL-1.1-MIT: read it, use it and change it, but do not offer a competing product with
 it; each version becomes MIT, and so open source, two years after its release. [LICENSE.md](LICENSE.md) lists them.
 
@@ -27,6 +27,8 @@ it; each version becomes MIT, and so open source, two years after its release. [
 |---|---|
 | `stages/orchard` | Orchard: an island with hills, lakes, trees, apples and rabbits that the jacklings can reshape and build on. The one to start from. |
 | `stages/gallery` | Gallery: an exhibition. Each jackling builds on a plot of its own from blocks of eight colours, then all walk around and vote at the work they like best. |
+| `stages/imposter` | Imposter: around a fire in a clearing, all but one know a secret word. Each says one word that fits it, in turn, then they vote one out; the imposter has to blend in, and to guess the word. |
+| `stages/saboteur` | Saboteur: on a village square, jacklings build a tower from just enough blocks before the time runs out, and one of them is secretly told to stop it. Whoever rings the bell calls a vote that puts one out. |
 
 ## Lenses
 
@@ -65,7 +67,7 @@ JavaScript with its types and makes its `.jackpack`, as anyone's, v1 unless `--v
 Everything here reaches people from the platform only: the app brings no stages, lenses or JackPacks.
 The release says its author and its starter set in `package.json`: `"release": { "author":
 "jacklings", "brings": [ … ] }`, the stages and lenses the app installs from the platform at its
-first start, once (now Orchard, Gallery, behaviours and the film). Then they
+first start, once (now Orchard, Gallery, Imposter, Saboteur, behaviours and the film). Then they
 are installed like any other: updated from the platform, or removed. A project installs our
 JackPacks from the platform too.
 
