@@ -73,9 +73,9 @@ JackPacks from the platform too.
 
 ### Releasing
 
-A person starts `.github/workflows/release.yml` by hand, on `main`; nothing else does. It checks and tests, then
-publishes our JackPacks and the starter set as `jacklings/<name>`, public at once (`release.ts`). A person lets the
-publishing go ahead (GitHub's environment `release`). The platform knows the workflow by GitHub's own token for it,
+A person starts `.github/workflows/release.yml` by hand, on `main`; nothing else does. A person lets it
+go ahead (GitHub's environment `release`). Then it packs our JackPacks and the starter set, runs the tests here once if the
+platform lacks any of them as they are now, and publishes those as `jacklings/<name>`, public at once (`release.ts`). The platform knows the workflow by GitHub's own token for it,
 so no secret is stored. New versions are added, older ones stay: scenes link to theirs.
 
 The cover of each JackPack is one big motif from its own shapes on one plain colour. `npm run covers` makes them
