@@ -9,6 +9,7 @@ import { built, packedJackPack } from '../../jacklings/pack/src/index.ts';
 import { BUILT_IN_PACK, jackpackOf, usual, type TraitAbout } from '../../jacklings/host/src/index.ts';
 import { JACKPACKS, PARTS } from '../parts.ts';
 import { played } from '../../jacklings/engine/src/test.ts';
+import { lineOf } from '../../jacklings/recorder/src/ranges.ts';
 
 const HERE = join(import.meta.dirname, '..');
 const SDK = (JSON.parse(readFileSync(join(HERE, '..', 'jacklings', 'stage', 'package.json'), 'utf8')) as { version: string }).version;
@@ -66,11 +67,11 @@ test('each trait of a JackPack a stage here has is one its JackPack lists', asyn
   }
 });
 
-test('our JackPacks write no version, as the platform gives each its own at publish, and ask for the SDK\'s', () => {
+test('our JackPacks write no version, as the platform gives each its own at publish, and ask for the SDK\'s line', () => {
   for (const folder of JACKPACKS) {
     const { name, version, dependencies = {}, peerDependencies = {} } = JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8')) as { name: string; version?: string; dependencies?: Record<string, string>; peerDependencies?: Record<string, string> };
     assert.equal(version, undefined, name);
-    for (const [other, range] of Object.entries({ ...dependencies, ...peerDependencies })) if (other.startsWith('@jacklings/')) assert.equal(range, `^${SDK}`, `${name}: ${other}`);
+    for (const [other, range] of Object.entries({ ...dependencies, ...peerDependencies })) if (other.startsWith('@jacklings/')) assert.deepEqual([range[0], lineOf(range)], ['^', lineOf(SDK)], `${name}: ${other}`);
   }
 });
 
