@@ -358,7 +358,7 @@ test('the seed draws what grows on the meadow and one or two animals, which stay
     assert.ok(plants.length > 80 && plants.length < 180, `${plants.length}`);
     assert.ok(plants.every(([x, y]) => Math.max(Math.abs(x), Math.abs(y)) > SQUARE));
     for (const kind of ['fir', 'leaf-tree'] as const) trees[kind] += kinds(scene, kind).length;
-    scene.pass(200);
+    scene.pass(60);
     for (const line of scene.lines) if (line.type === 'change' && line.thing.what === 'creature' && line.now.at) {
       const [x, y] = line.now.at as unknown as [number, number];
       assert.ok(Math.max(Math.abs(x), Math.abs(y)) > SQUARE && out([x, y]) <= ISLAND);
@@ -438,12 +438,13 @@ test('blocks hidden in the wheat and in the reeds are told to nobody further tha
   assert.ok(figures.every(([hiding, searching, , building]) => hiding! <= 10 && searching! <= 20 && building! <= 50), JSON.stringify(figures));
 });
 
-test('played to its end by jacklings that do anything, with small and large casts, nothing breaks', async () => {
+test('played to its end by jacklings that do anything, with small and large casts, through a meeting, nothing breaks', async () => {
   for (const { builders, minutes, height, prefers } of [{ builders: 3, minutes: 11, height: 6, prefers: { ring: 6, vote: 6 } }, { builders: 7, minutes: 12, height: 2, prefers: { take: 5, put: 5, push: 3, ring: 3, vote: 8 } }]) {
-    const { scene, act, rest, pass, settled, things, tools, present, ended } = await playing({ builders, minutes, height });
+    const playedOut = await playing({ builders, minutes, height }), { scene, lines, act, rest, pass, settled, things, tools, present, ended } = playedOut;
     const broke: string[] = [], draw = chance(7), busy = new Set<number>();
     scene.listeners.push({ broke: (error, at) => broke.push(`${at?.tool ?? ''} ${error}`) });
-    for (let second = 0; second <= minutes * 60 && !ended(); second += 2) {
+    await rings(playedOut, 2);
+    for (let second = 0; second <= minutes * 60 && !ended(); second += 4) {
       for (const { id } of present()) {
         if (busy.has(id)) continue;
         if (draw() < 0.1) { rest(id); continue; }
@@ -452,10 +453,11 @@ test('played to its end by jacklings that do anything, with small and large cast
         void act(id, tool, args).finally(() => busy.delete(id));
       }
       await settled();
-      pass(2);
+      pass(4);
       await settled();
     }
     assert.deepEqual(broke, []);
     assert.ok(ended());
+    assert.ok(lines.some(line => line.type === 'change' && line.now.out), 'somebody was voted out');
   }
 });

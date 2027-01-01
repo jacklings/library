@@ -191,19 +191,18 @@ function onItsWay(stage: Stage, me: Body): string[] {
   return way.length ? [`Seen on your way: ${grouped(stage, me, way)}.`] : [];
 }
 
-function glimpse(stage: Stage, me: Body, keep: boolean): string[] {
-  const before = sawLast.get(me), now = around(stage, me);
+/** What is new in what it sees now. */
+function glimpse(stage: Stage, me: Body, now: Seen): string[] {
+  const before = sawLast.get(me);
   /** A cell that covers: from afar, only its growth is news; from near, what is not as it knows it. */
   const knew = (cell: string): string | undefined => (now.covering.has(cell) && near(me, cellOf(cell)) ? found.get(me)?.get(cell) : undefined) ?? before?.covering.get(cell) ?? before?.cells.get(cell);
   const fresh = [...now.cells].filter(([cell, text]) => knew(cell) !== text);
-  const lines = [...missing(stage, me), ...(fresh.length ? [`New in sight: ${grouped(stage, me, fresh)}.`] : []), ...onItsWay(stage, me), ...now.beings.filter(line => !before?.beings.includes(line))];
-  if (keep) told(stage, me, now);
-  return lines;
+  return [...missing(stage, me), ...(fresh.length ? [`New in sight: ${grouped(stage, me, fresh)}.`] : []), ...onItsWay(stage, me), ...now.beings.filter(line => !before?.beings.includes(line))];
 }
 
 /** What is new wakes it: anything but somebody moving in its sight, or what is quiet. */
-function startles(stage: Stage, me: Body, lines: string[]): boolean {
-  const before = sawLast.get(me), now = around(stage, me);
+function startles(me: Body, now: Seen, lines: string[]): boolean {
+  const before = sawLast.get(me);
   const moved = now.beings.filter(line => !before?.beings.includes(line));
   const quiet = (missed.get(me) ?? []).filter(gone => gone.quiet);
   return lines.length > moved.length + quiet.length || [...now.waking].some(id => !before?.waking.has(id));
@@ -212,8 +211,8 @@ function startles(stage: Stage, me: Body, lines: string[]): boolean {
 /** What changed in sight of one that saw before. */
 export function news(stage: Stage, me: Body, keep: boolean): { told: string; startles: boolean } | undefined {
   if (!sawLast.has(me)) return undefined;
-  const lines = glimpse(stage, me, false), startled = lines.length > 0 && startles(stage, me, lines);
-  if (keep) told(stage, me, around(stage, me));
+  const now = around(stage, me), lines = glimpse(stage, me, now), startled = lines.length > 0 && startles(me, now, lines);
+  if (keep) told(stage, me, now);
   return lines.length ? { told: lines.join('\n'), startles: startled } : undefined;
 }
 
@@ -232,7 +231,11 @@ export function surroundings(stage: Stage, me: Body, hand: boolean, written: (se
 }
 
 /** What it sees new since it was told last, after it moved. */
-export const sinceLast = (stage: Stage, me: Body): string => `${stage.where(me)}${atFeet(stage, me)}\n${glimpse(stage, me, true).join('\n') || 'Nothing new in sight.'}`;
+export function sinceLast(stage: Stage, me: Body): string {
+  const now = around(stage, me), fresh = glimpse(stage, me, now);
+  told(stage, me, now);
+  return `${stage.where(me)}${now.feet}\n${fresh.join('\n') || 'Nothing new in sight.'}`;
+}
 
 /** Only a jackling that comes back sees anew: what it saw before it went is forgotten. */
 export const forgets = { appears: (_stage: Stage, { thing }: { thing: Body }) => void (thing.what === JACKLING && [sawLast, found, passed, missed].forEach(one => one.delete(thing))) };
