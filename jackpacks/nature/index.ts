@@ -1,7 +1,7 @@
 // Nature: the things of land and water, trees and bushes, animals that wander about, the shapes they wear, the
 // shapes of what else grows and lives, and makers of an island's land.
 
-export { type Animal, type Roaming, deer, fox, goat, horse, rabbit, sheep, wandering } from './animals.ts';
+export { type Animal, type Roaming, chicken, cow, deer, fox, goat, horse, pig, rabbit, sheep, wandering } from './animals.ts';
 export { fractal } from './land.ts';
 export { heights, sea, smooth } from './island.ts';
 export { isWater } from './water.ts';

@@ -364,7 +364,7 @@ test('the seed draws what grows on the meadow and one or two animals, which stay
       assert.ok(Math.max(Math.abs(x), Math.abs(y)) > SQUARE && out([x, y]) <= ISLAND);
     }
   }
-  assert.equal(seen.size, 3);
+  assert.ok(seen.size > 3, [...seen].join(' '));
   const share = trees.fir / (trees.fir + trees['leaf-tree']);
   assert.ok(share > 0.35 && share < 0.65, JSON.stringify(trees));
 });

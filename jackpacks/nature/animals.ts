@@ -50,10 +50,13 @@ export const wandering = ({ called, shape, colour, climbs = 1, every, stands = 0
 
 type AnimalMaker = Maker<ThingTrait, [options?: Roaming]>;
 
+export const chicken: AnimalMaker = trait.thing('chicken', 'A chicken that wanders about, pecking.', (roaming: Roaming = {}) => wandering({ called: 'chicken', shape: shapes.chicken(), colour: '#b5733c', every: 3, stands: 0.3, ...roaming }));
+export const cow: AnimalMaker = trait.thing('cow', 'A cow that wanders about slowly, grazing.', (roaming: Roaming = {}) => wandering({ called: 'cow', shape: shapes.cow(), colour: '#efe9df', every: 10, stands: 0.6, ...roaming }));
 export const deer: AnimalMaker = trait.thing('deer', 'A deer that wanders about, and often stands and looks.', (roaming: Roaming = {}) => wandering({ called: 'deer', shape: shapes.deer(), colour: '#a9713f', every: 6, stands: 0.5, ...roaming }));
 export const fox: AnimalMaker = trait.thing('fox', 'A fox that wanders about.', (roaming: Roaming = {}) => wandering({ called: 'fox', shape: shapes.fox(), colour: '#c8642b', every: 4, stands: 0.3, ...roaming }));
 export const goat: AnimalMaker = trait.thing('goat', 'A goat that wanders about, two levels up in a step.', (roaming: Roaming = {}) => wandering({ called: 'goat', shape: shapes.goat(), colour: '#d9d2c3', climbs: 2, every: 6, stands: 0.4, ...roaming }));
 export const horse: AnimalMaker = trait.thing('horse', 'A horse that wanders about, grazing.', (roaming: Roaming = {}) => wandering({ called: 'horse', shape: shapes.horse(), colour: '#8a5a34', every: 8, stands: 0.5, ...roaming }));
+export const pig: AnimalMaker = trait.thing('pig', 'A pig that wanders about, rooting in the ground.', (roaming: Roaming = {}) => wandering({ called: 'pig', shape: shapes.pig(), colour: '#e8aaa0', every: 6, stands: 0.4, ...roaming }));
 export const sheep: AnimalMaker = trait.thing('sheep', 'A sheep that wanders about, grazing.', (roaming: Roaming = {}) => wandering({ called: 'sheep', shape: shapes.sheep(), colour: '#eeeae0', every: 8, stands: 0.6, ...roaming }));
 
 /** The rabbit eats the apple where it is, or goes for the nearest it smells. */

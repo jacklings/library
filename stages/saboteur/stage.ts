@@ -7,7 +7,7 @@ import { lantern } from '@jacklings/camping';
 import { fence, stoneWall } from '@jacklings/home';
 import { clock, hourglass, look, map } from '@jacklings/orientation';
 import { bell, push, put, ring, take } from '@jacklings/jacktions';
-import { bushShape, firShape, flowersShape, goat, leafTree, logShape, rabbit, reeds, rockShape, sheaf, sheep, stumpShape, tallGrassShape, wheat } from '@jacklings/nature';
+import { bushShape, chicken, cow, firShape, flowersShape, goat, leafTree, logShape, pig, rabbit, reeds, rockShape, sheaf, sheep, stumpShape, tallGrassShape, wheat } from '@jacklings/nature';
 import { announcement, epilogue, groupInterview, name, vote } from '@jacklings/social';
 
 /** The paved square reaches this far from the plinth, the round island around it so far, and the sea so far. The piles are out of sight from the plinth. */
@@ -201,7 +201,7 @@ const stump = trait.thing('stump', 'The stump of a tree on the meadow.', () => (
 const log = trait.thing('log', 'A log lying on the meadow.', () => ({ what: BLOCK, called: 'log', fixed: true, soft: true, look: { shape: logShape(), colour: '#6f5238' } }));
 /** Animals keep to the meadow. */
 const within = (cell: Cell): boolean => !paved(cell) && onLand(cell);
-const ANIMALS = ['goat', 'sheep', 'rabbit'], MOST_ANIMALS = 2;
+const ANIMALS = ['chicken', 'cow', 'goat', 'pig', 'sheep', 'rabbit'], MOST_ANIMALS = 2;
 
 /** An item drawn from `items`, which holds it no more. */
 const drawn = <T>(stage: Stage, items: T[]): T => items.splice(stage.random(0, items.length), 1)[0]!;
@@ -319,7 +319,7 @@ export default defineStage({
   ],
   ends: 'The game is over when the tower stands or the saboteur is out (the builders have won), or when the time is up or only one builder is left besides the saboteur (the saboteur has won). Then all, the ones voted out too, talk about what happened, an interviewer asks them about it, and the scene ends.',
   wins: 'The builders, if the tower stands or the saboteur is out; else the saboteur.',
-  things: [ground(), meadow(), plinth(), seabed(), sea(), stone(), bellOnFrame(), buildingGlass, aLantern(), fir(), leafTree(), bush(), flowers(), tallGrass(), rock(), goat({ within }), sheep({ within }), rabbit({ within, quiet: true }), oldWall(), aFence(), stump(), log(), path(), wheat(), reeds(), sheaf()],
+  things: [ground(), meadow(), plinth(), seabed(), sea(), stone(), bellOnFrame(), buildingGlass, aLantern(), fir(), leafTree(), bush(), flowers(), tallGrass(), rock(), chicken({ within }), cow({ within }), goat({ within }), pig({ within }), sheep({ within }), rabbit({ within, quiet: true }), oldWall(), aFence(), stump(), log(), path(), wheat(), reeds(), sheaf()],
   abilities: { sees: 4, hears: HEARS, reaches: REACHES, jumps: JUMPS },
   sight: map(),
   tellsNames: true,

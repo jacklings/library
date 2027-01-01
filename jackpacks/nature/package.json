@@ -28,6 +28,16 @@
       },
       {
         "kind": "thing",
+        "name": "chicken",
+        "about": "A chicken that wanders about, pecking."
+      },
+      {
+        "kind": "thing",
+        "name": "cow",
+        "about": "A cow that wanders about slowly, grazing."
+      },
+      {
+        "kind": "thing",
         "name": "dead",
         "about": "A dead tree: its trunk, bare. It can be chopped down to wood, and burns."
       },
@@ -70,6 +80,11 @@
         "kind": "thing",
         "name": "leaf-tree",
         "about": "A tree with leaves that only stands there, on fertile ground: it bears nothing, and cannot be chopped down."
+      },
+      {
+        "kind": "thing",
+        "name": "pig",
+        "about": "A pig that wanders about, rooting in the ground."
       },
       {
         "kind": "thing",
